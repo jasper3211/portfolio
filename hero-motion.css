@@ -1,0 +1,111 @@
+/* Quality in Motion — hero objects, CI status card, contact ambience.
+   Objects are decorative (aria-hidden), sit behind content, and move with transform only. */
+.hero-objects { position: absolute; inset: 0; pointer-events: none; z-index: 0; --mx: 0; --my: 0; }
+.hero-grid { position: relative; z-index: 1; }
+.obj { position: absolute; transform: translate3d(calc(var(--mx, 0) * var(--d, 0) * 1px), calc(var(--my, 0) * var(--d, 0) * 1px), 0); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+
+/* Wireframe cube */
+.o-cube { right: 7%; top: 14%; --d: 18; perspective: 600px; }
+.cube { --s: 84px; position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: cube-spin 22s linear infinite; }
+.cube i { position: absolute; inset: 0; border: 1px solid rgba(199, 255, 94, .32); background: rgba(242, 242, 240, .018); }
+.cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+@keyframes cube-spin { from { transform: rotateX(-24deg) rotateY(0); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+
+/* Metallic sphere */
+.o-sphere { left: 53%; top: 50%; --d: 30; }
+.sphere { width: 54px; height: 54px; border-radius: 50%; animation: float-y 7s ease-in-out infinite;
+  background: radial-gradient(circle at 34% 30%, #F2F2F0 0, #A8A8AF 16%, #3A3A41 48%, #121215 74%); box-shadow: inset -6px -8px 14px rgba(0,0,0,.6), 0 18px 30px -16px rgba(0,0,0,.8); }
+
+/* Orbital ring */
+.o-ring { right: 2.5%; top: 41%; --d: 12; perspective: 700px; }
+.ring { position: relative; width: 210px; height: 210px; transform-style: preserve-3d; animation: ring-orbit 16s linear infinite; }
+.ring i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(242, 242, 240, .16); }
+.ring i:last-child { inset: 18px; border-color: transparent; border-top-color: rgba(199, 255, 94, .7); }
+@keyframes ring-orbit { from { transform: rotateX(72deg) rotateZ(0); } to { transform: rotateX(72deg) rotateZ(360deg); } }
+
+/* Glass panels */
+.o-panel { width: 170px; height: 110px; border: 1px solid rgba(255, 255, 255, .09); background: rgba(242, 242, 240, .022); }
+.o-panel.p1 { right: 1.5%; bottom: 16%; --d: 8; }
+.o-panel.p2 { left: 44%; bottom: 7%; width: 130px; height: 84px; --d: 22; }
+.o-panel span { display: block; width: 100%; height: 100%; animation: float-y 8s ease-in-out infinite; }
+.o-panel.p2 span { animation-duration: 6s; animation-delay: -2s; }
+.o-panel::before { content: ""; position: absolute; left: 14px; top: 14px; width: 40%; height: 2px; background: rgba(199, 255, 94, .45); }
+
+/* Particles */
+.o-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--lime); opacity: .55; --d: 40; animation: float-y var(--t, 6s) ease-in-out infinite; }
+.o-dot:nth-of-type(even) { background: var(--text); opacity: .35; --d: 26; }
+@keyframes float-y { 0%, 100% { translate: 0 0; } 50% { translate: 6px -14px; } }
+
+/* Floating CI status card (real numbers from the latest public CI run) */
+.qa-float { animation: float-y 7.5s ease-in-out infinite; animation-delay: -3s; }
+.qa-card { --tx: 0deg; --ty: 0deg; position: relative; padding: 20px 22px 16px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 3px;
+  background: rgba(24, 24, 27, .86); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .95);
+  transform: perspective(900px) rotateX(var(--tx)) rotateY(var(--ty)); transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s; }
+.qa-card:hover { border-color: rgba(199, 255, 94, .5); box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .95), 0 0 0 1px rgba(199, 255, 94, .12); translate: 0 -3px; }
+.qa-head { display: flex; justify-content: space-between; color: var(--mute); text-transform: uppercase; }
+.qa-suite { margin: 14px 0 16px; font: 700 18px/1.2 var(--display); }
+.qa-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.qa-stats div { padding: 12px 0; } .qa-stats div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.qa-stats dt { color: var(--mute); text-transform: uppercase; font-size: 11px; }
+.qa-stats dd { margin: 4px 0 0; font: 800 30px/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.qa-bar { height: 2px; margin: 16px 0 12px; background: var(--line); }
+.qa-bar i { display: block; height: 100%; background: var(--lime); }
+.qa-browsers { margin: 0 0 12px; color: var(--mute); text-transform: uppercase; }
+.qa-card figcaption a { color: var(--mute); text-decoration: none; }
+.qa-card figcaption a:hover { color: var(--lime); }
+
+/* Contact: a final ring and a soft ambient glow */
+.contact { position: relative; overflow: hidden; }
+.contact::before { content: ""; position: absolute; right: -10%; top: -30%; width: 60%; height: 90%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(199, 255, 94, .07), transparent); }
+.contact .o-ring { top: 10%; right: 6%; }
+.contact .ring { width: 260px; height: 260px; animation-duration: 24s; }
+
+.hero.still .hero-objects *, .hero.still .qa-float { animation-play-state: paused; }
+
+@media (max-width: 1024px) {
+  .o-panel, .o-dot:nth-of-type(n+5), .o-sphere { display: none; }
+  .o-cube { right: 6%; top: 11%; } .cube { --s: 60px; }
+  .o-ring { top: 30%; right: -40px; } .ring { width: 160px; height: 160px; }
+  .qa-card { max-width: 560px; }
+}
+@media (max-width: 760px) {
+  .hero-objects { display: none; } /* keep phone heroes clean; the status card stays */
+  .contact .o-ring { display: none; }
+  .qa-stats dd { font-size: 24px; }
+}
+
+/* Placement of the card inside the hero grid */
+.qa-wrap { margin: 34px 0 0; }
+@media (max-width: 1024px) { .qa-wrap { margin: 0; max-width: 560px; } }
+
+/* Flagship project and current role emphasis */
+.flagship { border-top: 2px solid var(--lime); }
+.flag { display: inline-block; margin-right: 10px; padding: 2px 8px; background: var(--lime); color: var(--lime-ink); font-weight: 500; }
+.tl-date em { display: inline-block; margin-top: 10px; padding: 2px 8px; border: 1px solid rgba(199, 255, 94, .5); color: var(--lime); font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.tl-current h3 { color: var(--text); }
+.tl:not(.tl-current) h3 { color: #D9D8D2; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .tl.reveal li { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .js .tl.reveal.in li { opacity: 1; transform: none; }
+  .js .tl.reveal.in li:nth-child(2) { transition-delay: .08s; } .js .tl.reveal.in li:nth-child(3) { transition-delay: .16s; } .js .tl.reveal.in li:nth-child(4) { transition-delay: .24s; }
+}
+
+/* Skills ecosystem: tools are buttons; the caption says where each was used */
+.tool { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s; }
+.tool:hover, .tool:focus-visible, .tool.on { color: var(--lime); border-bottom-color: rgba(199, 255, 94, .5); }
+.sk .sep { color: var(--line-2); }
+.sk dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border: 1px solid var(--line-2); vertical-align: 1px; transition: background .18s, border-color .18s; }
+.sk:hover dt::before, .sk:focus-within dt::before { background: var(--lime); border-color: var(--lime); }
+.eco-out { margin: 18px 0 0 calc(25% + 10px); min-height: 3.2em; color: var(--mute); font-size: 15.5px; }
+.eco-out .mono, .eco-out b { color: var(--lime); font-weight: 500; margin-right: 8px; text-transform: uppercase; }
+@media (max-width: 1024px) { .eco-out { margin-left: 0; } }
+
+/* Narrower desktops/tablets: fewer objects so nothing crowds the headline */
+@media (max-width: 1360px) { .hero-objects .o-ring, .hero-objects .o-dot:nth-of-type(-n+2) { display: none; } }
+@media (max-width: 1024px) { .hero-objects .o-dot { display: none; } }

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample QA Report — SauceDemo · Ryan Jasper Macapobre</title>
+  <meta name="description" content="Sample QA report: 12 test cases run in a real browser against SauceDemo, with screenshots, verdicts and defect write-ups." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="legacy.css" />
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../"><span class="brand-mark">RJ</span> Macapobre</a>
+      <nav><a class="nav-cta" href="../#work">← Back to portfolio</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <p class="kicker">Sample QA report</p>
+    <h1 class="r-title">SauceDemo — <span class="gradient-text">Web Store Regression</span></h1>
+    <p class="lead">
+      A sample of the QA reports I produce: test cases run in a real browser, a screenshot for every
+      case, a verdict from the actual run, and a write-up for each defect. Run against
+      <a href="https://www.saucedemo.com" target="_blank" rel="noopener">SauceDemo</a>, a public
+      practice store, so no client data is involved.
+    </p>
+
+    <section class="summary">
+      <div class="stat"><strong>12</strong><span>test cases</span></div>
+      <div class="stat"><strong class="ok">9</strong><span>passed</span></div>
+      <div class="stat"><strong class="bad">3</strong><span>failed → 3 defects</span></div>
+      <div class="stat"><strong>75%</strong><span>pass rate</span></div>
+    </section>
+
+    <dl class="env">
+      <dt>Application</dt><dd>https://www.saucedemo.com</dd>
+      <dt>Run</dt><dd>Oct 13, 2026, 5:35 PM (Asia/Manila)</dd>
+      <dt>Browser</dt><dd>Chromium 151.0.7922.34, headless, 1280×800</dd>
+      <dt>Tooling</dt><dd>Playwright; one fresh browser session per case</dd>
+      <dt>Accounts</dt><dd>SauceDemo's public demo users: standard_user, locked_out_user, problem_user, performance_glitch_user</dd>
+    </dl>
+
+    <h2>Results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Area</th><th>Test case</th><th>Verdict</th><th></th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="mono">TC-01</td><td>Login</td><td>Login page shows username, password and Login button</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-01">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-02</td><td>Login</td><td>Submitting an empty form shows &quot;Username is required&quot;</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-02">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-03</td><td>Login</td><td>A locked-out user cannot log in</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-03">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-04</td><td>Login</td><td>Valid credentials open the Products page</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-04">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-05</td><td>Cart</td><td>Adding a product updates the cart badge</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-05">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-06</td><td>Cart</td><td>Removing the product clears the cart badge</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-06">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-07</td><td>Catalog</td><td>Sorting &quot;Price (low to high)&quot; orders products by price</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-07">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-08</td><td>Checkout</td><td>Checkout requires a first name</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-08">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-09</td><td>Checkout</td><td>A complete checkout shows the order confirmation</td><td><span class="v v-pass">PASS</span></td>
+          <td><a href="#tc-09">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-10</td><td>Catalog</td><td>Each product shows its own image (problem_user)</td><td><span class="v v-fail">FAIL</span></td>
+          <td><a href="#tc-10">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-11</td><td>Checkout</td><td>Last name can be entered at checkout (problem_user)</td><td><span class="v v-fail">FAIL</span></td>
+          <td><a href="#tc-11">Details</a></td>
+        </tr>
+        <tr>
+          <td class="mono">TC-12</td><td>Performance</td><td>Login completes within 3 seconds (performance_glitch_user)</td><td><span class="v v-fail">FAIL</span></td>
+          <td><a href="#tc-12">Details</a></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Defects found</h2>
+    <p class="muted">Severity is my suggested rating, based on impact on a shopper.</p>
+    
+      <article class="defect">
+        <div class="defect-head">
+          <h3>BUG-01 · Each product shows its own image (problem_user)</h3>
+          <span class="sev sev-medium">Medium</span>
+        </div>
+        <p class="impact">Shoppers cannot tell products apart by photo; every product shows the same placeholder dog image.</p>
+        <div class="defect-grid">
+          <div>
+            <p class="lbl">Steps to reproduce</p>
+            <ol><li>Log in as problem_user / secret_sauce</li><li>Look at the product images on the Products page</li></ol>
+            <p class="lbl">Expected</p><p>Each of the 6 products shows a different, matching product photo.</p>
+            <p class="lbl">Actual</p><p class="actual">6 products but only 1 distinct image(s): sl-404-Cq1a9k9X.jpg.</p>
+            <p class="lbl">Found by</p><p class="mono">TC-10</p>
+          </div>
+          <a href="shots/tc-10.jpg" target="_blank" rel="noopener"><img src="shots/tc-10.jpg" alt="Screenshot evidence for TC-10" loading="lazy" /></a>
+        </div>
+      </article>
+      <article class="defect">
+        <div class="defect-head">
+          <h3>BUG-02 · Last name can be entered at checkout (problem_user)</h3>
+          <span class="sev sev-high">High</span>
+        </div>
+        <p class="impact">Checkout is blocked: text typed into Last Name lands in First Name, so Last Name stays empty and the required-field check stops the order.</p>
+        <div class="defect-grid">
+          <div>
+            <p class="lbl">Steps to reproduce</p>
+            <ol><li>Log in as problem_user</li><li>Add a product, open the cart, click Checkout</li><li>Type &quot;Doe&quot; into Last Name</li></ol>
+            <p class="lbl">Expected</p><p>Last Name field contains &quot;Doe&quot;.</p>
+            <p class="lbl">Actual</p><p class="actual">First Name &quot;Doe&quot;, Last Name &quot;&quot;.</p>
+            <p class="lbl">Found by</p><p class="mono">TC-11</p>
+          </div>
+          <a href="shots/tc-11.jpg" target="_blank" rel="noopener"><img src="shots/tc-11.jpg" alt="Screenshot evidence for TC-11" loading="lazy" /></a>
+        </div>
+      </article>
+      <article class="defect">
+        <div class="defect-head">
+          <h3>BUG-03 · Login completes within 3 seconds (performance_glitch_user)</h3>
+          <span class="sev sev-medium">Medium</span>
+        </div>
+        <p class="impact">Login takes well over the 3-second target, which users notice as a hang after pressing Login.</p>
+        <div class="defect-grid">
+          <div>
+            <p class="lbl">Steps to reproduce</p>
+            <ol><li>Log in as performance_glitch_user / secret_sauce</li><li>Measure time from clicking Login to the Products page</li></ol>
+            <p class="lbl">Expected</p><p>Products page loads in under 3 seconds.</p>
+            <p class="lbl">Actual</p><p class="actual">Products page loaded in 5.21 s.</p>
+            <p class="lbl">Found by</p><p class="mono">TC-12</p>
+          </div>
+          <a href="shots/tc-12.jpg" target="_blank" rel="noopener"><img src="shots/tc-12.jpg" alt="Screenshot evidence for TC-12" loading="lazy" /></a>
+        </div>
+      </article>
+
+    <h2>All test cases</h2>
+    <div class="cases">
+      <article class="case " id="tc-01">
+        <div class="case-head"><p class="mono">TC-01 · Login</p><span class="v v-pass">PASS</span></div>
+        <h3>Login page shows username, password and Login button</h3>
+        <a href="shots/tc-01.jpg" target="_blank" rel="noopener"><img src="shots/tc-01.jpg" alt="Screenshot for TC-01: Login page shows username, password and Login button" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Open https://www.saucedemo.com</li></ol>
+        <p class="lbl">Expected</p><p>Username field, password field and Login button are visible.</p>
+        <p class="lbl">Actual</p><p class="actual">All three controls are visible.</p>
+      </article>
+      <article class="case " id="tc-02">
+        <div class="case-head"><p class="mono">TC-02 · Login</p><span class="v v-pass">PASS</span></div>
+        <h3>Submitting an empty form shows &quot;Username is required&quot;</h3>
+        <a href="shots/tc-02.jpg" target="_blank" rel="noopener"><img src="shots/tc-02.jpg" alt="Screenshot for TC-02: Submitting an empty form shows &quot;Username is required&quot;" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Open the login page</li><li>Click Login with both fields empty</li></ol>
+        <p class="lbl">Expected</p><p>Error banner: &quot;Epic sadface: Username is required&quot;.</p>
+        <p class="lbl">Actual</p><p class="actual">Error banner: &quot;Epic sadface: Username is required&quot;.</p>
+      </article>
+      <article class="case " id="tc-03">
+        <div class="case-head"><p class="mono">TC-03 · Login</p><span class="v v-pass">PASS</span></div>
+        <h3>A locked-out user cannot log in</h3>
+        <a href="shots/tc-03.jpg" target="_blank" rel="noopener"><img src="shots/tc-03.jpg" alt="Screenshot for TC-03: A locked-out user cannot log in" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as locked_out_user / secret_sauce</li></ol>
+        <p class="lbl">Expected</p><p>User stays on the login page with a &quot;locked out&quot; error.</p>
+        <p class="lbl">Actual</p><p class="actual">Stayed on login: true. Error: &quot;Epic sadface: Sorry, this user has been locked out.&quot;.</p>
+      </article>
+      <article class="case " id="tc-04">
+        <div class="case-head"><p class="mono">TC-04 · Login</p><span class="v v-pass">PASS</span></div>
+        <h3>Valid credentials open the Products page</h3>
+        <a href="shots/tc-04.jpg" target="_blank" rel="noopener"><img src="shots/tc-04.jpg" alt="Screenshot for TC-04: Valid credentials open the Products page" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as standard_user / secret_sauce</li></ol>
+        <p class="lbl">Expected</p><p>Inventory page opens with the &quot;Products&quot; title and 6 items.</p>
+        <p class="lbl">Actual</p><p class="actual">Title &quot;Products&quot;, 6 items, URL /inventory.html.</p>
+      </article>
+      <article class="case " id="tc-05">
+        <div class="case-head"><p class="mono">TC-05 · Cart</p><span class="v v-pass">PASS</span></div>
+        <h3>Adding a product updates the cart badge</h3>
+        <a href="shots/tc-05.jpg" target="_blank" rel="noopener"><img src="shots/tc-05.jpg" alt="Screenshot for TC-05: Adding a product updates the cart badge" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as standard_user</li><li>Click &quot;Add to cart&quot; on Sauce Labs Backpack</li></ol>
+        <p class="lbl">Expected</p><p>Cart badge shows 1 and the button changes to &quot;Remove&quot;.</p>
+        <p class="lbl">Actual</p><p class="actual">Badge &quot;1&quot;, Remove button visible: true.</p>
+      </article>
+      <article class="case " id="tc-06">
+        <div class="case-head"><p class="mono">TC-06 · Cart</p><span class="v v-pass">PASS</span></div>
+        <h3>Removing the product clears the cart badge</h3>
+        <a href="shots/tc-06.jpg" target="_blank" rel="noopener"><img src="shots/tc-06.jpg" alt="Screenshot for TC-06: Removing the product clears the cart badge" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as standard_user</li><li>Add Sauce Labs Backpack</li><li>Click &quot;Remove&quot;</li></ol>
+        <p class="lbl">Expected</p><p>Cart badge disappears.</p>
+        <p class="lbl">Actual</p><p class="actual">No cart badge shown.</p>
+      </article>
+      <article class="case " id="tc-07">
+        <div class="case-head"><p class="mono">TC-07 · Catalog</p><span class="v v-pass">PASS</span></div>
+        <h3>Sorting &quot;Price (low to high)&quot; orders products by price</h3>
+        <a href="shots/tc-07.jpg" target="_blank" rel="noopener"><img src="shots/tc-07.jpg" alt="Screenshot for TC-07: Sorting &quot;Price (low to high)&quot; orders products by price" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as standard_user</li><li>Choose &quot;Price (low to high)&quot; in the sort menu</li></ol>
+        <p class="lbl">Expected</p><p>Prices are in ascending order.</p>
+        <p class="lbl">Actual</p><p class="actual">Prices shown: $7.99, $9.99, $15.99, $15.99, $29.99, $49.99.</p>
+      </article>
+      <article class="case " id="tc-08">
+        <div class="case-head"><p class="mono">TC-08 · Checkout</p><span class="v v-pass">PASS</span></div>
+        <h3>Checkout requires a first name</h3>
+        <a href="shots/tc-08.jpg" target="_blank" rel="noopener"><img src="shots/tc-08.jpg" alt="Screenshot for TC-08: Checkout requires a first name" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as standard_user</li><li>Add a product, open the cart, click Checkout</li><li>Leave all fields empty and click Continue</li></ol>
+        <p class="lbl">Expected</p><p>Error banner: &quot;Error: First Name is required&quot;.</p>
+        <p class="lbl">Actual</p><p class="actual">Error banner: &quot;Error: First Name is required&quot;.</p>
+      </article>
+      <article class="case " id="tc-09">
+        <div class="case-head"><p class="mono">TC-09 · Checkout</p><span class="v v-pass">PASS</span></div>
+        <h3>A complete checkout shows the order confirmation</h3>
+        <a href="shots/tc-09.jpg" target="_blank" rel="noopener"><img src="shots/tc-09.jpg" alt="Screenshot for TC-09: A complete checkout shows the order confirmation" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as standard_user</li><li>Add a product, open the cart, click Checkout</li><li>Enter Jane / Doe / 6000, Continue, Finish</li></ol>
+        <p class="lbl">Expected</p><p>&quot;Thank you for your order!&quot; is shown and the cart is empty.</p>
+        <p class="lbl">Actual</p><p class="actual">Header &quot;Thank you for your order!&quot;, cart badge count 0.</p>
+      </article>
+      <article class="case case-fail" id="tc-10">
+        <div class="case-head"><p class="mono">TC-10 · Catalog</p><span class="v v-fail">FAIL</span></div>
+        <h3>Each product shows its own image (problem_user)</h3>
+        <a href="shots/tc-10.jpg" target="_blank" rel="noopener"><img src="shots/tc-10.jpg" alt="Screenshot for TC-10: Each product shows its own image (problem_user)" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as problem_user / secret_sauce</li><li>Look at the product images on the Products page</li></ol>
+        <p class="lbl">Expected</p><p>Each of the 6 products shows a different, matching product photo.</p>
+        <p class="lbl">Actual</p><p class="actual">6 products but only 1 distinct image(s): sl-404-Cq1a9k9X.jpg.</p>
+      </article>
+      <article class="case case-fail" id="tc-11">
+        <div class="case-head"><p class="mono">TC-11 · Checkout</p><span class="v v-fail">FAIL</span></div>
+        <h3>Last name can be entered at checkout (problem_user)</h3>
+        <a href="shots/tc-11.jpg" target="_blank" rel="noopener"><img src="shots/tc-11.jpg" alt="Screenshot for TC-11: Last name can be entered at checkout (problem_user)" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as problem_user</li><li>Add a product, open the cart, click Checkout</li><li>Type &quot;Doe&quot; into Last Name</li></ol>
+        <p class="lbl">Expected</p><p>Last Name field contains &quot;Doe&quot;.</p>
+        <p class="lbl">Actual</p><p class="actual">First Name &quot;Doe&quot;, Last Name &quot;&quot;.</p>
+      </article>
+      <article class="case case-fail" id="tc-12">
+        <div class="case-head"><p class="mono">TC-12 · Performance</p><span class="v v-fail">FAIL</span></div>
+        <h3>Login completes within 3 seconds (performance_glitch_user)</h3>
+        <a href="shots/tc-12.jpg" target="_blank" rel="noopener"><img src="shots/tc-12.jpg" alt="Screenshot for TC-12: Login completes within 3 seconds (performance_glitch_user)" loading="lazy" /></a>
+        <p class="lbl">Steps</p><ol><li>Log in as performance_glitch_user / secret_sauce</li><li>Measure time from clicking Login to the Products page</li></ol>
+        <p class="lbl">Expected</p><p>Products page loads in under 3 seconds.</p>
+        <p class="lbl">Actual</p><p class="actual">Products page loaded in 5.21 s.</p>
+      </article>
+    </div>
+
+    <p class="method muted">
+      Method note: verdicts come from real assertions in the run, never set by hand. Page loads only
+      (not checks) were retried when a fresh browser session stalled on its first load
+      (4 times in this run); third-party analytics
+      requests were blocked so only SauceDemo itself was under test.
+    </p>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Ryan Jasper Macapobre</p>
+    <a href="../">Back to portfolio ↑</a>
+  </footer>
+</body>
+</html>

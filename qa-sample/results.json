@@ -1,0 +1,164 @@
+{
+  "started": "2026-10-13T09:35:57.183Z",
+  "browser": "Chromium 151.0.7922.34",
+  "navRetries": 4,
+  "results": [
+    {
+      "id": "TC-01",
+      "area": "Login",
+      "title": "Login page shows username, password and Login button",
+      "steps": [
+        "Open https://www.saucedemo.com"
+      ],
+      "expected": "Username field, password field and Login button are visible.",
+      "pass": true,
+      "actual": "All three controls are visible.",
+      "shot": "tc-01.jpg"
+    },
+    {
+      "id": "TC-02",
+      "area": "Login",
+      "title": "Submitting an empty form shows \"Username is required\"",
+      "steps": [
+        "Open the login page",
+        "Click Login with both fields empty"
+      ],
+      "expected": "Error banner: \"Epic sadface: Username is required\".",
+      "pass": true,
+      "actual": "Error banner: \"Epic sadface: Username is required\".",
+      "shot": "tc-02.jpg"
+    },
+    {
+      "id": "TC-03",
+      "area": "Login",
+      "title": "A locked-out user cannot log in",
+      "steps": [
+        "Log in as locked_out_user / secret_sauce"
+      ],
+      "expected": "User stays on the login page with a \"locked out\" error.",
+      "pass": true,
+      "actual": "Stayed on login: true. Error: \"Epic sadface: Sorry, this user has been locked out.\".",
+      "shot": "tc-03.jpg"
+    },
+    {
+      "id": "TC-04",
+      "area": "Login",
+      "title": "Valid credentials open the Products page",
+      "steps": [
+        "Log in as standard_user / secret_sauce"
+      ],
+      "expected": "Inventory page opens with the \"Products\" title and 6 items.",
+      "pass": true,
+      "actual": "Title \"Products\", 6 items, URL /inventory.html.",
+      "shot": "tc-04.jpg"
+    },
+    {
+      "id": "TC-05",
+      "area": "Cart",
+      "title": "Adding a product updates the cart badge",
+      "steps": [
+        "Log in as standard_user",
+        "Click \"Add to cart\" on Sauce Labs Backpack"
+      ],
+      "expected": "Cart badge shows 1 and the button changes to \"Remove\".",
+      "pass": true,
+      "actual": "Badge \"1\", Remove button visible: true.",
+      "shot": "tc-05.jpg"
+    },
+    {
+      "id": "TC-06",
+      "area": "Cart",
+      "title": "Removing the product clears the cart badge",
+      "steps": [
+        "Log in as standard_user",
+        "Add Sauce Labs Backpack",
+        "Click \"Remove\""
+      ],
+      "expected": "Cart badge disappears.",
+      "pass": true,
+      "actual": "No cart badge shown.",
+      "shot": "tc-06.jpg"
+    },
+    {
+      "id": "TC-07",
+      "area": "Catalog",
+      "title": "Sorting \"Price (low to high)\" orders products by price",
+      "steps": [
+        "Log in as standard_user",
+        "Choose \"Price (low to high)\" in the sort menu"
+      ],
+      "expected": "Prices are in ascending order.",
+      "pass": true,
+      "actual": "Prices shown: $7.99, $9.99, $15.99, $15.99, $29.99, $49.99.",
+      "shot": "tc-07.jpg"
+    },
+    {
+      "id": "TC-08",
+      "area": "Checkout",
+      "title": "Checkout requires a first name",
+      "steps": [
+        "Log in as standard_user",
+        "Add a product, open the cart, click Checkout",
+        "Leave all fields empty and click Continue"
+      ],
+      "expected": "Error banner: \"Error: First Name is required\".",
+      "pass": true,
+      "actual": "Error banner: \"Error: First Name is required\".",
+      "shot": "tc-08.jpg"
+    },
+    {
+      "id": "TC-09",
+      "area": "Checkout",
+      "title": "A complete checkout shows the order confirmation",
+      "steps": [
+        "Log in as standard_user",
+        "Add a product, open the cart, click Checkout",
+        "Enter Jane / Doe / 6000, Continue, Finish"
+      ],
+      "expected": "\"Thank you for your order!\" is shown and the cart is empty.",
+      "pass": true,
+      "actual": "Header \"Thank you for your order!\", cart badge count 0.",
+      "shot": "tc-09.jpg"
+    },
+    {
+      "id": "TC-10",
+      "area": "Catalog",
+      "title": "Each product shows its own image (problem_user)",
+      "steps": [
+        "Log in as problem_user / secret_sauce",
+        "Look at the product images on the Products page"
+      ],
+      "expected": "Each of the 6 products shows a different, matching product photo.",
+      "pass": false,
+      "actual": "6 products but only 1 distinct image(s): sl-404-Cq1a9k9X.jpg.",
+      "shot": "tc-10.jpg"
+    },
+    {
+      "id": "TC-11",
+      "area": "Checkout",
+      "title": "Last name can be entered at checkout (problem_user)",
+      "steps": [
+        "Log in as problem_user",
+        "Add a product, open the cart, click Checkout",
+        "Type \"Doe\" into Last Name"
+      ],
+      "expected": "Last Name field contains \"Doe\".",
+      "pass": false,
+      "actual": "First Name \"Doe\", Last Name \"\".",
+      "shot": "tc-11.jpg"
+    },
+    {
+      "id": "TC-12",
+      "area": "Performance",
+      "title": "Login completes within 3 seconds (performance_glitch_user)",
+      "steps": [
+        "Log in as performance_glitch_user / secret_sauce",
+        "Measure time from clicking Login to the Products page"
+      ],
+      "expected": "Products page loads in under 3 seconds.",
+      "pass": false,
+      "actual": "Products page loaded in 5.21 s.",
+      "shot": "tc-12.jpg"
+    }
+  ]
+}
