@@ -6,7 +6,7 @@
   if (!intro || !root.classList.contains('intro-on')) return;
 
   const phone = matchMedia('(max-width: 760px)').matches;
-  const RUN_MS = phone ? 3220 : 4480; // matches the --k timescale in intro.css
+  const RUN_MS = phone ? 2380 : 3080; // matches the --k timescale in intro.css
   const page = [...document.querySelectorAll('body > header, body > main, body > footer')];
   const skip = intro.querySelector('.intro-skip');
   let done = false;
@@ -30,7 +30,7 @@
     intro.classList.add('out');
     // Only the overlay's own slide ends the intro (the scan line's fade also fires transitionend).
     intro.addEventListener('transitionend', (e) => { if (e.target === intro && e.propertyName === 'transform') intro.remove(); });
-    setTimeout(() => intro.remove(), 1200);
+    setTimeout(() => intro.remove(), 1100);
   };
   const onKey = (e) => { if (e.key === 'Escape') finish(true); };
 

@@ -2,7 +2,7 @@
 
 Personal portfolio of a Software QA Engineer and AI-Driven Product Engineer.
 
-**Live:** <https://portfoliojasmacs.netlify.app>
+**Live:** <https://portfolio-ryanjasper.vercel.app>
 
 ## Stack
 
@@ -28,4 +28,4 @@ Plain HTML, CSS and JavaScript — no framework, no build step, no runtime depen
 
 ## Deploy
 
-Drag the folder onto the Netlify site's **Deploys** tab.
+Vercel deploys automatically on every push to `main` (static site, no build step).

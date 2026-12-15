@@ -139,3 +139,24 @@
 .proj-pair .proj-body { flex: 0 0 auto; }
 .proj-pair .proj-vis { flex: 1 1 auto; aspect-ratio: auto; min-height: clamp(240px, 24vw, 360px); }
 @media (max-width: 760px) { .proj-pair .proj-vis { flex: none; aspect-ratio: 16 / 10; min-height: 0; } }
+
+/* Flagship: "How I QA a pull request" walkthrough */
+.howto { margin-top: 18px; border-top: 1px solid var(--line); }
+.howto summary { display: flex; justify-content: space-between; padding: 14px 0; cursor: pointer; list-style: none; color: var(--lime); text-transform: uppercase; }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary::after { content: "+"; color: var(--text); transition: transform var(--t) var(--ease); }
+.howto[open] summary::after { transform: rotate(45deg); }
+.howto ol { margin: 0 0 14px; padding-left: 22px; color: #CFCDC7; font-size: 15px; }
+.howto li { margin-bottom: 8px; } .howto li::marker { color: var(--lime); font-family: var(--mono); }
+.howto b { color: var(--text); font-weight: 600; }
+.howto p { margin: 0 0 6px !important; font-size: 14.5px; } .howto p span { color: var(--mute); }
+
+/* Phones: a shorter page — the details stay on desktop, the essentials stay everywhere */
+@media (max-width: 760px) {
+  .sec { padding-top: 64px; }
+  .sec-head { margin-bottom: 32px; }
+  .proj-pair .ticks, .tl-tags, .principles li { font-size: 14.5px; }
+  .proj-pair .ticks, .tl-tags { display: none; }
+  .more-work { margin-top: 36px; }
+  .bring-grid p { margin-bottom: 12px; }
+}

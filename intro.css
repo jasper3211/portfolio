@@ -2,13 +2,13 @@
    Shown only when the <head> script adds .intro-on; everything here is decorative. */
 .intro { display: none; }
 .intro-on .intro, .intro.live {
-  --k: 1.6; /* timescale; phones run faster */
+  --k: 1.1; /* timescale; phones run faster */
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden;
   background: var(--bg); color: var(--text);
   animation: intro-failsafe 0s calc(var(--k) * 4s) forwards; /* never strand the page if intro.js fails */
 }
 @keyframes intro-failsafe { to { visibility: hidden; pointer-events: none; } }
-.intro.out { transform: translateY(-100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
+.intro.out { transform: translateY(-100%); transition: transform .8s cubic-bezier(.7, 0, .2, 1); }
 .intro.out::after { opacity: 1; }
 .intro::after { /* scan line that sweeps up into the hero on exit */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lime);
@@ -73,4 +73,4 @@
 
 /* Hero entrance waits for the intro to hand over */
 .intro-on .seq, .intro-on .hero::before { animation-play-state: paused !important; }
-@media (max-width: 760px) { .intro-on .intro, .intro.live { --k: 1.15; } }
+@media (max-width: 760px) { .intro-on .intro, .intro.live { --k: .85; } }
