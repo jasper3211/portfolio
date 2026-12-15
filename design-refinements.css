@@ -1,0 +1,92 @@
+/* Design refinements (Dec 2026): mono only for data, varied section openings,
+   QA motifs instead of generic 3D, a bolder CI card, and one lighter band. Loaded last. */
+
+/* 1 — Mono is for data (dates, stacks, metrics, the CI card); labels use the body face */
+.kicker, .proj-meta, .sk dt, .case dt, .metrics dt, .status, .more-work h3, .bring-h,
+.contact-links a > .mono, .q figcaption span, .eco-out .mono, .rail small, .flag, .tl-date em {
+  font-family: var(--body); letter-spacing: .01em; text-transform: none; font-weight: 500;
+}
+.kicker { font-size: 14px; }
+.proj-meta, .case dt, .metrics dt, .bring-h, .rail small { font-size: 13.5px; }
+.proj-meta .num { font-family: var(--mono); }
+.status { font-size: 14px; }
+.sk dt { font-size: 15px; color: var(--text); }
+.contact-links a > .mono, .q figcaption span { font-size: 14px; }
+
+/* 2 — Each section opens differently */
+.about .sec-head { grid-template-columns: 1fr; }
+.about .sec-head .kicker { margin-bottom: 18px; }
+.about .sec-head h2 { max-width: 24ch; font-size: clamp(32px, 4.6vw, 64px); }
+
+#experience .sec-head { grid-template-columns: 1fr; margin-bottom: 28px; }
+#experience .sec-head .kicker { margin-bottom: 14px; }
+#experience .sec-head h2 { font-size: clamp(24px, 2.4vw, 32px); max-width: none; }
+.rail { margin-left: 0; margin-bottom: 64px; border-top-width: 2px; }
+.rail li { padding-top: 22px; }
+.rail b { font-size: clamp(20px, 2.1vw, 30px); letter-spacing: -.015em; }
+
+#awards .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+#awards .sec-head .kicker { order: 2; margin: 0; }
+#awards .sec-head .kicker::after { display: none; }
+#awards .sec-head h2 { max-width: none; font-size: clamp(28px, 3.2vw, 44px); }
+
+#skills .wrap { display: grid; grid-template-columns: minmax(200px, 1fr) 2.4fr; gap: 0 48px; align-items: start; }
+#skills .sec-head { grid-template-columns: 1fr; position: sticky; top: 100px; margin: 0; }
+#skills .sec-head .kicker { margin-bottom: 16px; }
+#skills .sec-head h2 { font-size: clamp(28px, 3vw, 40px); }
+#skills .skills, #skills .eco-out { margin-left: 0; grid-column: 2; }
+
+/* 5 — One lighter band: testimonials, led by a single oversized quote */
+.sec-quotes { background: var(--surface); margin-top: clamp(88px, 12vw, 148px); padding: clamp(72px, 9vw, 112px) 0; }
+.sec-quotes .sec-head h2 { font: 500 16px/1.4 var(--body); letter-spacing: 0; color: var(--mute); max-width: none; }
+.sec-quotes .q-lead blockquote { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; max-width: 38ch; }
+.sec-quotes .q { border-top-color: rgba(255, 255, 255, .12); }
+.sec-quotes + .contact { margin-top: 0; border-top: 0; }
+
+/* 3 — QA motifs: a test matrix, a chain of check-nodes, a scan line */
+.o-matrix { right: 7%; top: 14%; --d: 16; }
+.matrix { display: grid; grid-template-columns: repeat(6, 12px); gap: 7px; }
+.matrix i { width: 12px; height: 12px; border: 1px solid rgba(242, 242, 240, .16); animation: cell 6.5s linear infinite; }
+.matrix i:nth-child(6n+2) { animation-delay: .35s; } .matrix i:nth-child(6n+3) { animation-delay: .7s; }
+.matrix i:nth-child(6n+4) { animation-delay: 1.05s; } .matrix i:nth-child(6n+5) { animation-delay: 1.4s; } .matrix i:nth-child(6n) { animation-delay: 1.75s; }
+@keyframes cell { 0%, 6% { background: rgba(199, 255, 94, .75); border-color: transparent; } 30%, 100% { background: transparent; } }
+.o-nodes { right: 3%; top: 38%; --d: 10; }
+.o-nodes svg { display: block; overflow: visible; }
+.o-nodes path { fill: none; stroke: rgba(242, 242, 240, .22); stroke-width: 1; }
+.o-nodes circle { fill: var(--bg); stroke: rgba(242, 242, 240, .3); stroke-width: 1; }
+.o-nodes circle.done { stroke: var(--lime); }
+.o-nodes .tick { stroke: var(--lime); stroke-width: 2; stroke-dasharray: 26; stroke-dashoffset: 26; animation: tick-draw 6s ease-in-out infinite; }
+@keyframes tick-draw { 0%, 15% { stroke-dashoffset: 26; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 26; } }
+.o-panel.scan { overflow: hidden; }
+.o-panel.scan::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(199, 255, 94, .55); animation: scan-y 4.5s linear infinite; }
+@keyframes scan-y { from { transform: translateY(0); } to { transform: translateY(110px); } }
+.contact .o-nodes-contact { top: 16%; right: 6%; transform: scale(1.4); transform-origin: right center; }
+
+/* 4 — The CI card is the signature: real per-browser results */
+.qa-card { border-top: 2px solid var(--lime); padding: 22px 24px 18px; }
+.qa-stats dd { font-size: 32px; }
+.qa-runs { list-style: none; margin: 10px 0 12px; padding: 0; }
+.qa-runs li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted rgba(255, 255, 255, .12); color: var(--mute); text-transform: uppercase; }
+.qa-runs b { color: var(--lime); font-weight: 500; }
+.qa-runs b::before { content: "✓ "; }
+
+@media (max-width: 1360px) { .hero-objects .o-nodes { display: none; } }
+@media (max-width: 900px) { .hero-objects .o-matrix { display: none; } }
+@media (max-width: 1024px) {
+  .o-matrix { right: 5%; top: 11%; }
+  .matrix { grid-template-columns: repeat(6, 9px); gap: 5px; } .matrix i { width: 9px; height: 9px; }
+  #skills .wrap { display: block; }
+  #skills .sec-head { position: static; margin-bottom: 32px; }
+}
+@media (max-width: 760px) {
+  #awards .sec-head { display: block; }
+  #awards .sec-head .kicker { margin-bottom: 10px; }
+  .contact .o-nodes-contact { display: none; }
+  .rail { border-top-width: 0; }
+}
+
+/* Reduced motion: motifs rest in their finished state */
+@media (prefers-reduced-motion: reduce) {
+  .o-nodes .tick { stroke-dashoffset: 0; }
+  .matrix i:nth-child(6n) { background: rgba(199, 255, 94, .6); border-color: transparent; }
+}

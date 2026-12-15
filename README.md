@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript — no framework, no build step, no runtime depen
 | `profile-sections.css` | Experience, awards, skills, testimonials, contact |
 | `hero-motion.css` / `hero-motion.js` | Hero objects, mouse parallax, CI status card |
 | `intro.css` / `intro.js` | First-visit intro (once per session, skippable) |
+| `design-refinements.css` | Section openings, QA motifs, CI card, lighter testimonial band |
 | `main.js` | Navigation, scroll reveals, timeline, metrics, certificate viewer |
 | `ecosystem.js` | Skills: where each tool was used |
 | `qa-sample/` | Sample QA report (SauceDemo) |

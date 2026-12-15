@@ -19,6 +19,8 @@
       const y = scrollY;
       const max = document.documentElement.scrollHeight - innerHeight;
       nav.classList.toggle('scrolled', y > 24);
+      // Back in the hero: no section is current, so clear the indicator.
+      if (y < innerHeight * 0.5) { links.forEach((l) => { l.classList.remove('active'); l.removeAttribute('aria-current'); }); moveInd(null); }
       if (!reduce && y < innerHeight * 1.2) document.documentElement.style.setProperty('--hy', `${(y * 0.18).toFixed(1)}px`);
       bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
       if (timeline) {
