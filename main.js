@@ -47,44 +47,12 @@
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const a = links.find((l) => l.getAttribute('href') === `#${e.target.id}`);
-      links.forEach((l) => { l.classList.toggle('active', l === a); l.toggleAttribute('aria-current', l === a); });
+      links.forEach((l) => { l.classList.toggle('active', l === a); if (l === a) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
       moveInd(a);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => spy.observe(s));
   addEventListener('resize', () => moveInd($('.nav-links a.active')));
-
-  // Scroll reveal + timeline dots.
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.classList.contains('tl')) e.target.classList.add('active'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-  // Siblings that reveal together get a short stagger (max 4 steps, ~80ms each).
-  $$('.reveal').forEach((el) => {
-    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-    const i = sibs.indexOf(el);
-    if (i > 0) el.style.transitionDelay = `${Math.min(i, 4) * 80}ms`;
-    if (reduce) el.classList.add('in', 'active'); else io.observe(el);
-  });
-
-  // Metric count-up, once, after the hero sequence.
-  const countUp = (el) => {
-    const end = Number(el.dataset.count);
-    if (reduce || !end) return;
-    const t0 = performance.now(), dur = 1100;
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / dur);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    el.textContent = '0';
-    requestAnimationFrame(step);
-  };
-  // Count up once the hero entrance runs — after the intro hands over, if one is playing.
-  const startCount = () => setTimeout(() => $$('[data-count]').forEach(countUp), reduce ? 0 : 1250);
-  if (document.documentElement.classList.contains('intro-on')) addEventListener('intro:done', startCount, { once: true });
-  else startCount();
 
   // Mobile menu.
   const btn = $('.menu-btn'), menu = $('#mobile-menu');
@@ -92,6 +60,9 @@
   btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); } });
+
+  matchMedia('(min-width: 1025px)').addEventListener('change', () => setMenu(false));
+  $('.brand').addEventListener('click', () => setMenu(false));
 
   // Certificate viewer: images open in a dialog, PDFs in a new tab.
   const dlg = $('.viewer'), img = $('.viewer img');
@@ -117,3 +88,23 @@
     });
   }
 })();
+
+// Reveal each project once, including projects inside the disclosure.
+(() => {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !entry.boundingClientRect.width) continue;
+      entry.target.classList.add('in');
+      const card = entry.target;
+      if (card.matches('.proj') && !document.querySelector('.studio.paused')) {
+        card.classList.add('arriving');
+        setTimeout(() => card.classList.remove('arriving'), 900);
+      }
+      observer.unobserve(card);
+    }
+  });
+  document.querySelectorAll('.proj, .reveal').forEach(el => observer.observe(el));
+  const graph = document.querySelector('.branches');
+  new IntersectionObserver(([entry]) => graph.classList.toggle('running', entry.isIntersecting)).observe(graph);
+})();
+

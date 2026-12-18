@@ -9,7 +9,7 @@
   --line-2: rgba(255, 255, 255, .16);
   --text: #F2F2F0;
   --mute: #96969D;
-  --lime: #C7FF5E;
+  --lime: #ff875c;
   --lime-ink: #101114;
   --fail: #FF7A59;
   --display: "Archivo", "Arial Narrow", sans-serif;
@@ -87,7 +87,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); letter-spacing: -.01em; }
 .hero-copy { grid-column: 1 / -1; }
 .status { display: inline-flex; align-items: center; gap: 10px; color: var(--mute); margin: 0 0 28px; text-transform: uppercase; }
 .dot { width: 8px; height: 8px; background: var(--lime); border-radius: 50%; animation: pulse 2.4s var(--ease) infinite; }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(199,255,94,.45); } 60% { box-shadow: 0 0 0 7px rgba(199,255,94,0); } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 135, 92,.45); } 60% { box-shadow: 0 0 0 7px rgba(255, 135, 92,0); } }
 .hero-name { margin: 0 0 18px; color: var(--mute); font-size: 15px; }
 .hero-name strong { color: var(--text); font-weight: 600; }
 .headline { font-weight: 900; font-size: clamp(44px, 7.6vw, 112px); line-height: .9; letter-spacing: -.035em; text-transform: uppercase; }

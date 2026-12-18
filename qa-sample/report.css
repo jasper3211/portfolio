@@ -62,9 +62,9 @@ td a { color: var(--cyan); }
 
 /* 2026-11 restyle: match the portfolio's "Engineering in Motion" system (lime accent, square corners, no gradients). */
 :root {
-  --bg: #101114; --surface: #16171B; --surface-hover: #1C1C22; --border: #2A2A31;
-  --text: #F2F0EA; --muted: #A2A2A9; --violet: #C7FF5E; --cyan: #C7FF5E; --green: #C7FF5E;
-  --gradient: linear-gradient(#C7FF5E, #C7FF5E); --radius: 2px; --font-display: "Archivo", "Inter", sans-serif;
+  --bg: #201f1c; --surface: #2c2a26; --surface-hover: #1C1C22; --border: #514b42;
+  --text: #F2F0EA; --muted: #A2A2A9; --violet: #ff996e; --cyan: #ff996e; --green: #9ad8ac;
+  --gradient: linear-gradient(#ff996e, #ff996e); --radius: 2px; --font-display: "Archivo", "Inter", sans-serif;
 }
 .bg-grid { display: none; }
 .gradient-text { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--violet); }
@@ -72,5 +72,19 @@ td a { color: var(--cyan); }
 .defect { background: var(--surface); border-color: rgba(255, 122, 89, .45); }
 .v-fail, .summary .stat strong.bad { color: #FF7A59; }
 .sev-high { color: #FF7A59; border-color: rgba(255, 122, 89, .55); }
-.nav { background: rgba(16, 17, 20, .85); }
-.brand-mark { background: #F2F0EA; color: #101114; border-radius: 0; box-shadow: inset 0 -3px 0 #C7FF5E; }
+.nav { background: #201f1cf5; }
+.brand-mark { background: #F2F0EA; color: #101114; border-radius: 0; box-shadow: inset 0 -3px 0 #ff996e; }
+
+.release-verdict { padding: 16px 20px; margin: 0 0 24px; border-left: 2px solid var(--green); background: var(--surface); }
+.release-verdict h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.release-verdict p { margin: 0; }
+.env, .case, .defect { overflow-wrap: anywhere; }
+.cases { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.table-wrap:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.r-title {font:400 clamp(2.45rem,6vw,5rem)/1.04 Georgia,serif;letter-spacing:-.05em}
+.gradient-text {font-style:italic}
+@media(max-width:450px){
+  .nav-inner {height:auto;min-height:60px;gap:10px}
+  .nav .brand {white-space:normal;line-height:1.2}
+  .nav nav .nav-cta {white-space:nowrap;font-size:12px}
+}

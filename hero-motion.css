@@ -10,7 +10,7 @@
 .o-panel.p2 { left: 44%; bottom: 7%; width: 130px; height: 84px; --d: 22; }
 .o-panel span { display: block; width: 100%; height: 100%; animation: float-y 8s ease-in-out infinite; }
 .o-panel.p2 span { animation-duration: 6s; animation-delay: -2s; }
-.o-panel::before { content: ""; position: absolute; left: 14px; top: 14px; width: 40%; height: 2px; background: rgba(199, 255, 94, .45); }
+.o-panel::before { content: ""; position: absolute; left: 14px; top: 14px; width: 40%; height: 2px; background: rgba(255, 135, 92, .45); }
 
 /* Particles */
 .o-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--lime); opacity: .55; --d: 40; animation: float-y var(--t, 6s) ease-in-out infinite; }
@@ -22,7 +22,7 @@
 .qa-card { --tx: 0deg; --ty: 0deg; position: relative; padding: 20px 22px 16px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 3px;
   background: rgba(24, 24, 27, .86); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .95);
   transform: perspective(900px) rotateX(var(--tx)) rotateY(var(--ty)); transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s; }
-.qa-card:hover { border-color: rgba(199, 255, 94, .5); box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .95), 0 0 0 1px rgba(199, 255, 94, .12); translate: 0 -3px; }
+.qa-card:hover { border-color: rgba(255, 135, 92, .5); box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 135, 92, .12); translate: 0 -3px; }
 .qa-head { display: flex; justify-content: space-between; color: var(--mute); text-transform: uppercase; }
 .qa-suite { margin: 14px 0 16px; font: 700 18px/1.2 var(--display); }
 .qa-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -38,7 +38,7 @@
 /* Contact: a soft ambient glow (its check-node motif lives in design-refinements.css) */
 .contact { position: relative; overflow: hidden; }
 .contact::before { content: ""; position: absolute; right: -10%; top: -30%; width: 60%; height: 90%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(199, 255, 94, .07), transparent); }
+  background: radial-gradient(closest-side, rgba(255, 135, 92, .07), transparent); }
 
 .hero.still .hero-objects *, .hero.still .qa-float { animation-play-state: paused; }
 
@@ -58,7 +58,7 @@
 /* Flagship project and current role emphasis */
 .flagship { border-top: 2px solid var(--lime); }
 .flag { display: inline-block; margin-right: 10px; padding: 2px 8px; background: var(--lime); color: var(--lime-ink); font-weight: 500; }
-.tl-date em { display: inline-block; margin-top: 10px; padding: 2px 8px; border: 1px solid rgba(199, 255, 94, .5); color: var(--lime); font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.tl-date em { display: inline-block; margin-top: 10px; padding: 2px 8px; border: 1px solid rgba(255, 135, 92, .5); color: var(--lime); font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .tl-current h3 { color: var(--text); }
 .tl:not(.tl-current) h3 { color: #D9D8D2; }
 @media (prefers-reduced-motion: no-preference) {
@@ -69,7 +69,7 @@
 
 /* Skills ecosystem: tools are buttons; the caption says where each was used */
 .tool { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s; }
-.tool:hover, .tool:focus-visible, .tool.on { color: var(--lime); border-bottom-color: rgba(199, 255, 94, .5); }
+.tool:hover, .tool:focus-visible, .tool.on { color: var(--lime); border-bottom-color: rgba(255, 135, 92, .5); }
 .sk .sep { color: var(--line-2); }
 .sk dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border: 1px solid var(--line-2); vertical-align: 1px; transition: background .18s, border-color .18s; }
 .sk:hover dt::before, .sk:focus-within dt::before { background: var(--lime); border-color: var(--lime); }

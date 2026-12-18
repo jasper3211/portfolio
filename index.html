@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ryan Jasper Macapobre — Software QA &amp; Automation Engineer</title>
-  <meta name="description" content="Software QA engineer turned AI-driven product engineer. 4+ years of manual, API and automated testing, Playwright suites, and full-stack features built test-first." />
-  <meta property="og:title" content="Ryan Jasper Macapobre — I break things. I build them better." />
-  <meta property="og:description" content="QA engineer turned AI-driven product engineer. Quality mindset. Automation. Engineering." />
+  <title>Ryan Jasper Macapobre — QA Automation Engineer | AI-Driven Product Development</title>
+  <meta name="description" content="QA automation engineer with 4+ years in testing. Explore Ryan’s Playwright suites, API tests, QA reports and AI-assisted product development." />
+  <meta property="og:title" content="Ryan Jasper Macapobre — QA Automation Engineer | AI-Driven Product Development" />
+  <meta property="og:description" content="QA automation engineer with 4+ years in testing. Explore Ryan’s Playwright suites, API tests, QA reports and AI-assisted product development." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://portfolio-ryanjasper.vercel.app/" />
   <meta property="og:image" content="https://portfolio-ryanjasper.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="theme-color" content="#f8f4eb" />
   <link rel="canonical" href="https://portfolio-ryanjasper.vercel.app/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23101114'/><rect x='6' y='22' width='20' height='3' fill='%23C7FF5E'/><text x='16' y='19' font-size='15' font-weight='800' font-family='Arial' fill='%23F2F0EA' text-anchor='middle'>RJ</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ed502b'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -23,41 +23,54 @@
   <link rel="stylesheet" href="sections.css" />
   <link rel="stylesheet" href="profile-sections.css" />
   <link rel="stylesheet" href="hero-motion.css" />
-  <link rel="stylesheet" href="intro.css" />
   <link rel="stylesheet" href="design-refinements.css" />
-  <script>
-    /* Decide before first paint: intro once per session, never with reduced motion. */
-    (function (d) {
-      d.classList.replace('no-js', 'js');
-      try {
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('rjm-intro-seen')) d.classList.add('intro-on');
-      } catch (e) { /* storage blocked: no intro */ }
-    })(document.documentElement);
-  </script>
-  <script src="intro.js" defer></script>
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="main.js" defer></script>
-  <script src="hero-motion.js" defer></script>
+  <link rel="stylesheet" href="studio.css" />
   <script src="ecosystem.js" defer></script>
 </head>
 <body>
-  <div class="intro" id="intro">
-    <div class="intro-stage" aria-hidden="true">
-      <div class="intro-grid"></div><div class="intro-beam"></div>
-      <div class="iq iq-a"><p class="iq-sm mono">Initializing quality environment</p><p class="iq-xl"><span class="m"><span>Quality</span></span><span class="m"><span>in motion.</span></span></p></div>
-      <div class="iq iq-b"><ul class="iq-rows mono"><li>Functional tests<span></span><b>Pass</b></li><li>API validation<span></span><b>Pass</b></li><li>Regression<span></span><b>Pass</b></li><li>Automation<span></span><b>Pass</b></li></ul><div class="iq-bar"><i></i></div></div>
-      <div class="iq iq-c"><p class="iq-verified">Verified.</p></div>
-      <div class="iq iq-d"><p class="iq-name"><span>Ryan Jasper Macapobre</span></p><p class="iq-role mono">Software QA &amp; Automation Engineer</p><p class="iq-tag">Quality is not an accident. It's engineered.</p></div>
-      <p class="iq-foot mono">Intro sequence · visual only</p>
+  <dialog id="welcome" aria-label="Portfolio introduction">
+    <div class="signature">
+      <span>Ryan Jasper</span>
+      <i>Macapobre<b>.</b></i>
+      <svg viewBox="0 0 480 60" aria-hidden="true"><path pathLength="1" d="M8 49Q192 3 466 18Q281 19 196 42"/></svg>
+      <small>QA Automation Engineer</small>
     </div>
-    <button class="intro-skip mono" type="button">Skip intro <span aria-hidden="true">→</span></button>
-  </div>
+    <button type="button">Skip intro →</button>
+  </dialog>
+  <script>
+    (() => {
+      const intro = document.getElementById('welcome');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!intro.showModal) return;
+      let timer;
+      function play() {
+        if (intro.open || reduced.matches) return;
+        intro.showModal();
+        timer = setTimeout(() => intro.close(), 2600);
+      }
+      intro.querySelector('button').onclick = () => intro.close();
+      intro.onclose = () => clearTimeout(timer);
+      reduced.addEventListener('change', () => intro.close());
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('replay').onclick = play;
+      });
+      if (reduced.matches || location.hash || scrollY) return;
+      try {
+        if (sessionStorage.getItem('portfolio-intro')) return;
+        sessionStorage.setItem('portfolio-intro', 'seen');
+      } catch {}
+      play();
+    })();
+  </script>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <!-- Navigation -->
   <header class="nav" data-nav>
     <div class="nav-in">
-      <a class="brand" href="#top" aria-label="Ryan Jasper Macapobre, back to top"><span class="brand-mark">RJ</span><span class="brand-name">Ryan Jasper Macapobre</span></a>
+      <a class="brand" href="#top" aria-label="Ryan Jasper Macapobre, back to top"><span class="brand-name">Ryan Jasper Macapobre</span></a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
         <span class="nav-ind" aria-hidden="true"></span>
@@ -71,60 +84,50 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Hero -->
-    <section class="hero" id="top">
-      <div class="hero-objects" aria-hidden="true">
-        <div class="obj o-matrix"><div class="matrix"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="obj o-nodes"><svg viewBox="0 0 240 64" width="240" height="64"><path d="M8 32 H88 M104 32 H184" /><circle cx="8" cy="32" r="5" /><circle cx="96" cy="32" r="8" /><circle class="done" cx="200" cy="32" r="14" /><path class="tick" d="M193 32 l5 5 l10 -11" /></svg></div>
-        <div class="obj o-panel p1 scan"><span></span></div>
-        <div class="obj o-panel p2"><span></span></div>
-        <i class="obj o-dot" style="right:24%;top:15%;--t:6s"></i><i class="obj o-dot" style="right:14%;top:33%;--t:8s"></i>
-        <i class="obj o-dot" style="left:56%;top:47%;--t:7s"></i>
-        <i class="obj o-dot" style="right:4%;top:24%;--t:7.5s"></i>
-        <i class="obj o-dot" style="left:38%;bottom:6%;--t:8.5s"></i>
-      </div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="status mono seq s1"><span class="dot"></span>Available for QA, automation &amp; AI engineering roles</p>
-          <p class="hero-name seq s2"><strong>Ryan Jasper Macapobre</strong> <span>— Software QA &amp; Automation Engineer · AI-Driven Product Engineer</span></p>
-          <h1 class="headline">
-            <span class="line"><span class="seq s3">I break things.</span></span>
-            <span class="line"><span class="seq s4">I build them <em>better.</em></span></span>
-          </h1>
-        </div>
-        <div class="hero-sub">
-          <p class="hero-lede seq s5">I make sure software works before users find out it doesn't — and lately I build it too. QA engineer turned AI-driven product engineer.</p>
-          <div class="hero-cta seq s6">
-            <a class="btn btn-lime" href="#work">Explore my work <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn btn-line" href="resume.pdf" download>Download résumé <span class="arr" aria-hidden="true">↓</span></a>
+    <section class="studio" id="top">
+      <div class="wrap opening">
+        <div class="intro-copy">
+          <p class="availability">Available for QA automation roles</p>
+          <h1>Ryan Jasper<br><i>Macapobre</i><span>.</span></h1>
+          <p class="role">QA Automation Engineer</p>
+          <p class="pitch">I test the paths people actually take, from signing in to checking out. I write Playwright and Cypress tests, check APIs, and build features with AI.</p>
+          <div class="actions">
+            <a class="btn" href="#work">Selected work <span>↓</span></a>
+            <a href="resume.pdf" download>Download résumé ↓</a>
           </div>
         </div>
-        <figure class="qa-wrap seq s7">
-          <div class="qa-float">
-            <div class="qa-card">
-              <div class="qa-head mono"><span>Automation status</span><span class="pass">● Passing</span></div>
-              <p class="qa-suite">Playwright / cross-browser</p>
-              <dl class="qa-stats"><div><dt class="mono">Tests</dt><dd>57</dd></div><div><dt class="mono">Failed</dt><dd class="pass">0</dd></div><div><dt class="mono">Duration</dt><dd>42.2s</dd></div></dl>
-              <div class="qa-bar" aria-hidden="true"><i></i></div>
-              <ul class="qa-runs mono"><li><span>Chromium</span><b>19 / 19</b></li><li><span>Firefox</span><b>19 / 19</b></li><li><span>WebKit</span><b>19 / 19</b></li></ul>
-              <figcaption class="mono"><a href="https://github.com/jasper3211/playwright-upskill-jasmacs/actions" target="_blank" rel="noopener">Latest CI run · commit 8a6f41f · GitHub Actions ↗</a></figcaption>
-            </div>
-          </div>
+        <figure class="portrait">
+          <div class="print"><img src="profile.jpg" width="600" height="600" alt="Ryan Jasper Macapobre" fetchpriority="high"></div>
+          <svg class="loop" viewBox="0 0 500 260" aria-hidden="true">
+            <path pathLength="1" d="M89 71C-44 150 14 271 225 218S539 32 458 29Q426 25 388 49M416 49L385 52L397 23"/>
+          </svg>
+          <svg class="seal" viewBox="0 0 140 140" aria-hidden="true">
+            <defs><path id="rim" d="M70 70m-51 0a51 51 0 1 1 102 0a51 51 0 1 1 -102 0"/></defs>
+            <circle cx="70" cy="70" r="69"/>
+            <text><textPath href="#rim" textLength="318">CEBU • PHILIPPINES • CEBU • PHILIPPINES • </textPath></text>
+            <path stroke="currentColor" stroke-width="9" d="M70 34V106M34 70H106M45 45L95 95M45 95L95 45"/>
+          </svg>
+          <figcaption>Toledo, Cebu · Philippines <span><button type="button" id="replay">Replay intro</button><button type="button" id="movement">Pause motion</button></span></figcaption>
         </figure>
       </div>
-      <dl class="wrap metrics seq s8">
+      <div class="wrap evidence">
+        <a href="qa-sample/">Sample QA report ↗</a>
+        <a href="https://github.com/jasper3211/playwright-upskill-jasmacs/actions" target="_blank" rel="noopener">Playwright · 57/57 checks passed ↗</a>
+      </div>
+      <dl class="wrap metrics">
         <div><dt class="mono">Years in QA</dt><dd><span data-count="4">4</span>+</dd></div>
         <div><dt class="mono">AI QA skills built</dt><dd data-count="11">11</dd></div>
         <div><dt class="mono">Merged PRs · HRIS rebuild</dt><dd data-count="131">131</dd></div>
-        <div><dt class="mono">Sun* monthly awards</dt><dd data-count="5">5</dd></div>
+        <div><dt class="mono">Sun* awards · 4 individual, 1 team</dt><dd data-count="5">5</dd></div>
       </dl>
     </section>
 
     <!-- Strengths -->
     <section class="bring" aria-labelledby="bring-h">
       <div class="wrap">
-        <h2 id="bring-h" class="bring-h mono reveal">Quality engineering <i>×</i> Automation <i>×</i> AI <i>×</i> Software development</h2>
+        <h2 id="bring-h" class="bring-h mono">Quality engineering <i>×</i> Automation <i>×</i> AI <i>×</i> Software development</h2>
         <ol class="bring-grid">
           <li class="reveal"><span class="mono">01</span><h3>Quality assurance</h3><p>Four years of functional, regression, API and acceptance testing, with bug reports developers can act on first time.</p><a class="mono" href="qa-sample/">Sample QA report <span class="arr" aria-hidden="true">↗</span></a></li>
           <li class="reveal"><span class="mono">02</span><h3>Test automation</h3><p>Playwright and Cypress suites with page objects, shared sessions and CI on every push.</p><a class="mono" href="https://github.com/jasper3211/playwright-upskill-jasmacs" target="_blank" rel="noopener">57/57 passing <span class="arr" aria-hidden="true">↗</span></a></li>
@@ -137,11 +140,22 @@
     <!-- Work -->
     <section class="sec" id="work" aria-labelledby="work-h">
       <div class="wrap">
-        <header class="sec-head reveal"><p class="kicker mono">01 / Selected work</p><h2 id="work-h">Things I've shipped, tested and broken on purpose.</h2>
+        <header class="sec-head"><p class="kicker mono">01 / Work</p><h2 id="work-h">Selected projects</h2>
           <p class="sec-note">Client work is described under NDA: no code, screens or client names. Public projects link to the real thing.</p></header>
 
-        <article class="proj proj-feature flagship reveal" id="proj-hris">
+        <article class="proj proj-feature flagship" id="proj-hris">
           <div class="proj-vis vis-type" aria-hidden="true">
+            <svg class="branches" viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path d="M0 125H400" stroke-dasharray="4 6"/>
+              <path d="M0 125H65C130 125 95 38 160 38H238C303 38 270 125 335 125H400M0 125H110C175 125 140 210 205 210H256C321 210 288 125 353 125H400"/>
+              <g fill="#201f1c"><circle cx="65" cy="125" r="10"/><circle cx="160" cy="38" r="10"/><circle cx="238" cy="38" r="10"/><circle cx="205" cy="210" r="10"/><circle cx="335" cy="125" r="10"/></g>
+              <g class="signals" stroke="#fff5dc" stroke-width="7" stroke-linecap="round">
+                <path pathLength="1" d="M0 125H65C130 125 95 38 160 38H238C303 38 270 125 335 125H205"/>
+                <path pathLength="1" d="M0 125H110C175 125 140 210 205 210H256C321 210 288 125 353 125H205"/>
+              </g>
+              <circle class="merge" cx="205" cy="125" r="31" fill="currentColor"/>
+              <path class="verified" pathLength="1" d="m190 125 10 10 20-22" stroke="#201f1c" stroke-width="5"/>
+            </svg>
             <ol class="pipe mono"><li>Contract<small>zod schema</small></li><li>API<small>NestJS · Prisma</small></li><li>UI<small>React</small></li><li>Proof<small>unit · e2e · UAT</small></li></ol>
             <p class="vis-big">1,800+ <span>commits</span></p>
           </div>
@@ -155,7 +169,13 @@
               <li>Red-first TDD on every change, from unit tests to database-backed API and browser e2e.</li>
               <li>QA for the team: per-PR test-case reports, staging UAT and re-verification.</li>
             </ul>
-            <dl class="case"><div><dt class="mono">My role</dt><dd>Full-stack engineer and the team's QA</dd></div><div><dt class="mono">Outcome</dt><dd>Top contributor · 131 merged PRs</dd></div></dl>
+            <dl class="case"><div><dt class="mono">My role</dt><dd>Full-stack engineer and the team's QA</dd></div><div><dt class="mono">Outcome</dt><dd>Per-PR QA reports and staging release verification</dd></div></dl>
+            <div class="qa-judgment">
+              <h4>What I check before sign-off</h4>
+              <p><strong>Risk:</strong> A screen can look right while saving the wrong data or exposing actions to the wrong role.</p>
+              <p><strong>Evidence:</strong> I set up the relevant states through the API, check the browser, and verify what the API and database actually recorded.</p>
+              <p><strong>Release decision:</strong> I document which checks passed, what still needs a fix, and what I re-verified before sign-off.</p>
+            </div>
             <p class="stack mono">NestJS · Prisma · PostgreSQL · React · Vite · Playwright · Docker</p>
             <details class="howto">
               <summary class="mono">How I QA a pull request</summary>
@@ -173,7 +193,7 @@
         </article>
 
         <div class="proj-pair">
-          <article class="proj reveal" id="proj-ai-qa" data-cursor="Open report">
+          <article class="proj" id="proj-ai-qa" data-cursor="Open report">
             <a class="proj-link" href="qa-sample/"><span class="sr">AI-Powered QA Skill Suite — open the sample QA report</span></a>
             <div class="proj-vis vis-shot"><img src="img/qa-report.jpg" width="1200" height="750" loading="lazy" alt="Sample QA report page: 12 test cases, 9 passed, 3 defects" /></div>
             <div class="proj-body">
@@ -186,7 +206,7 @@
               <p class="proj-out mono">Pictured: a public sample report on SauceDemo — 12 cases, 3 defects</p>
             </div>
           </article>
-          <article class="proj reveal" data-cursor="GitHub">
+          <article class="proj" data-cursor="GitHub">
             <a class="proj-link" href="https://github.com/jasper3211/playwright-upskill-jasmacs" target="_blank" rel="noopener"><span class="sr">Playwright Upskill Suite on GitHub</span></a>
             <div class="proj-vis vis-term" aria-hidden="true"><pre class="mono"><span class="mute">$</span> npx playwright test --project=all
 <span class="ok">✓</span> login      <span class="mute">5 tests</span>
@@ -199,14 +219,16 @@
               <p class="proj-meta mono"><span class="num">03</span> Test automation · Open source · 2025</p>
               <h3>Playwright Upskill Suite <span class="arr" aria-hidden="true">↗</span></h3>
               <p>End-to-end suite for SauceDemo: page objects, a shared login session, three browsers, and CI with an HTML report on every push.</p>
-              <dl class="case"><div><dt class="mono">My role</dt><dd>Sole author</dd></div><div><dt class="mono">Outcome</dt><dd class="pass">57 tests passing in CI</dd></div></dl>
+              <dl class="case"><div><dt class="mono">My role</dt><dd>Sole author</dd></div><div><dt class="mono">Outcome</dt><dd class="pass">57 passing executions across 3 browsers</dd></div></dl>
               <p class="stack mono">Playwright · JavaScript · GitHub Actions</p>
             </div>
           </article>
         </div>
 
+        <details class="more-projects">
+          <summary><span>Show four more projects</span><span>Hide additional projects</span></summary>
         <div class="proj-pair proj-pair-rev">
-          <article class="proj reveal">
+          <article class="proj">
             <div class="proj-vis vis-type" aria-hidden="true"><p class="vis-big">185 <span>commits</span></p><p class="vis-sub mono">features · fixes · tests · QA plans</p></div>
             <div class="proj-body">
               <p class="proj-meta mono"><span class="num">04</span> Full-stack + QA · Client work · 2026</p>
@@ -216,7 +238,7 @@
               <p class="stack mono">Next.js · React · Prisma · Supabase · Vitest · Playwright</p>
             </div>
           </article>
-          <article class="proj reveal" data-cursor="Open app">
+          <article class="proj" data-cursor="Open app">
             <a class="proj-link" href="https://baterboniaplay.netlify.app/" target="_blank" rel="noopener"><span class="sr">Open BaterboniaPlay</span></a>
             <div class="proj-vis vis-shot"><img src="img/baterboniaplay.jpg" width="1200" height="750" loading="lazy" alt="BaterboniaPlay library screen; song titles blurred" /></div>
             <div class="proj-body">
@@ -231,7 +253,7 @@
         </div>
 
         <div class="proj-pair">
-          <article class="proj reveal">
+          <article class="proj">
             <div class="proj-vis vis-type" aria-hidden="true"><ul class="screens mono"><li>Daily time record</li><li>My leaves</li><li>Overtime</li><li>Schedules</li><li>Team attendance</li><li>Employee records</li><li>DTR management</li><li>Leave management</li><li>Overtime requests</li><li>List of overtimes</li><li>Payroll pipeline</li><li>Payroll review ×4</li><li>Roles &amp; permissions</li></ul></div>
             <div class="proj-body">
               <p class="proj-meta mono"><span class="num">06</span> Product prototype · Client work · 2026</p>
@@ -241,7 +263,7 @@
               <p class="stack mono">HTML · CSS · JavaScript · Design system</p>
             </div>
           </article>
-          <article class="proj reveal" data-cursor="GitHub">
+          <article class="proj" data-cursor="GitHub">
             <a class="proj-link" href="https://github.com/jasper3211/market-place-listing-generator" target="_blank" rel="noopener"><span class="sr">AI Marketplace Listing Generator on GitHub</span></a>
             <div class="proj-vis vis-type" aria-hidden="true"><div class="io mono"><p><b>in</b> product details · marketplace · tone</p><p class="io-arrow">↓</p><p><b>out</b> title · description · selling points</p></div></div>
             <div class="proj-body">
@@ -254,7 +276,9 @@
           </article>
         </div>
 
-        <div class="more-work reveal">
+        </details>
+
+        <div class="more-work">
           <h3 class="mono">More work</h3>
           <ul>
             <li><a href="qa-sample/"><span class="mw-t">Sample QA Report — SauceDemo</span><span class="mw-m">Test design · 12 cases · 3 defects found</span><span class="arr" aria-hidden="true">↗</span></a></li>
@@ -272,14 +296,14 @@
     <!-- About -->
     <section class="sec" id="about" aria-labelledby="about-h">
       <div class="wrap about">
-        <header class="sec-head reveal"><p class="kicker mono">02 / About</p><h2 id="about-h">I test like the user who's about to find the bug — and build like the engineer who has to fix it.</h2></header>
-        <div class="about-copy reveal">
+        <header class="sec-head"><p class="kicker mono">02 / About</p><h2 id="about-h">How I approach quality</h2></header>
+        <div class="about-copy">
           <p class="about-lead">I started in QA in 2022. Today I also ship the features I test.</p>
           <p>At Sun Asterisk Philippines I began with manual regression and release-gate testing as a trainee, then moved on to functional, regression, API and end-to-end testing on client products — with <mark>Playwright and Cypress taking over the parts that repeat</mark>.</p>
           <p>My bug reports come with the steps, the pages affected and the evidence, so a developer can act on them without asking me twice. <mark>That habit is what teammates mention first.</mark></p>
           <p>Since July 2026 I also build: full-stack features written test-first with AI coding agents, and AI workflows that plan, run and report QA. The rule I keep is simple — <mark>every AI claim is checked against the code, the git history and CI before anyone trusts it.</mark></p>
         </div>
-        <ol class="principles reveal">
+        <ol class="principles">
           <li><span class="mono">01</span><b>Think like the user.</b> The person who misreads the label, double-clicks submit, or pastes in a spreadsheet.</li>
           <li><span class="mono">02</span><b>Test past the happy path.</b> Empty states, odd data, expired sessions, the step nobody wrote a case for.</li>
           <li><span class="mono">03</span><b>Automate what repeats.</b> Regression belongs to a suite in CI, not to someone's Friday afternoon.</li>
@@ -291,28 +315,28 @@
     <!-- Experience -->
     <section class="sec" id="experience" aria-labelledby="exp-h">
       <div class="wrap">
-        <header class="sec-head reveal"><p class="kicker mono">03 / Experience</p><h2 id="exp-h">From testing software to building it.</h2></header>
-        <ol class="rail mono reveal" aria-label="Career progression">
+        <header class="sec-head"><p class="kicker mono">03 / Experience</p><h2 id="exp-h">From testing software to building it.</h2></header>
+        <ol class="rail mono" aria-label="Career progression">
           <li><span>2022</span><b>QA Trainee</b><small>Manual &amp; release testing</small></li>
           <li><span>2023</span><b>QA Engineer</b><small>Automation &amp; API testing</small></li>
           <li class="now"><span>2026</span><b>AI-Driven Product Engineer</b><small>AI workflows &amp; full-stack</small></li>
         </ol>
         <ol class="timeline" data-timeline>
-          <li class="tl tl-current reveal">
+          <li class="tl tl-current">
             <p class="tl-date mono">Jul 2026 — Present<span>Sun Asterisk Philippines</span><em>Current role</em></p>
             <div><h3>AI-Driven Product Engineer</h3>
               <ul><li>Develop full-stack product features with AI-assisted coding workflows and test-driven development, coordinating parallel AI coding agents.</li><li>Verification safeguards that check AI-generated claims against source code, version history and CI results before code is merged.</li><li>Designed and built an 11-skill AI-powered QA suite, used daily; automated QA result recording into shared test-case sheets.</li><li>Led staging acceptance testing and coordinated fixes through final test-case re-verification.</li></ul>
               <p class="tl-tags mono">Claude · AI agents · NestJS · React · Next.js · Prisma · Playwright</p>
               <p class="tl-award"><span class="mono">Recognition</span>Most Valuable Player of the Month (Jul 2026) · Most Improved Player of the Month (Sep 2026)</p></div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <p class="tl-date mono">Aug 2023 — Jul 2026<span>Sun Asterisk Philippines</span></p>
             <div><h3>Software Quality Assurance Engineer</h3>
               <ul><li>Designed and executed manual, functional, regression and end-to-end tests against application requirements.</li><li>Developed and maintained Playwright and Cypress automation for functional and regression coverage.</li><li>API testing and defect reports with clear reproduction steps and expected results.</li><li>Worked with developers, product managers and stakeholders in Agile Scrum teams.</li></ul>
               <p class="tl-tags mono">Playwright · Cypress · Postman · Insomnia · SQL · Jira · Backlog</p>
               <p class="tl-award"><span class="mono">Recognition</span>Best Effort of the Month (May 2024)</p></div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <p class="tl-date mono">Aug 2022 — Aug 2023<span>Sun Asterisk Philippines</span></p>
             <div><h3>Software Quality Assurance Engineer Trainee</h3>
               <ul><li>Manual regression testing and release-gate validation before production releases.</li><li>Test documentation, defect reports and traceability records in Jira and Backlog.</li></ul>
@@ -320,28 +344,28 @@
               <p class="tl-award"><span class="mono">Recognition</span>Best Effort of the Month (Feb 2023) · Most Valuable Team of the Month (Feb 2023) · DTS Training Program completed</p></div>
           </li>
         </ol>
-        <p class="edu mono reveal">Education — CITE Technical Institute Inc., Diploma in Computer Engineering, 2020–2023 · Sun* AI-Driven Development training, Jun 2026</p>
+        <p class="edu mono">Education — CITE Technical Institute Inc., Diploma in Computer Engineering, 2020–2023 · Sun* AI-Driven Development training, Jun 2026</p>
       </div>
     </section>
 
     <!-- Awards -->
     <section class="sec" id="awards" aria-labelledby="awards-h">
       <div class="wrap">
-        <header class="sec-head reveal"><p class="kicker mono">04 / Recognition</p><h2 id="awards-h">Five monthly awards, one completed program.</h2></header>
+        <header class="sec-head"><p class="kicker mono">04 / Recognition</p><h2 id="awards-h">Four individual awards, one team award.</h2></header>
         <div class="awards-lead">
-          <article class="award award-lg reveal"><button class="award-prev" type="button" data-img="certificates/most-valuable-player-jul-2026.jpg" aria-label="View Most Valuable Player certificate, July 2026"><img src="certificates/most-valuable-player-jul-2026.jpg" width="1200" height="848" loading="lazy" alt="" /></button>
+          <article class="award award-lg"><button class="award-prev" type="button" data-img="certificates/most-valuable-player-jul-2026.jpg" aria-label="View Most Valuable Player certificate, July 2026"><img src="certificates/most-valuable-player-jul-2026.jpg" width="1200" height="848" loading="lazy" alt="" /></button>
             <div><p class="mono award-date">Jul 2026 · Latest</p><h3>Most Valuable Player of the Month</h3><p>With the Sales Management System team, for outstanding performance, dedication and excellence.</p><a class="mono award-pdf" href="certificates/most-valuable-player-jul-2026.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div></article>
-          <article class="award award-lg reveal"><button class="award-prev" type="button" data-img="certificates/most-improved-player-sep-2026.jpg" aria-label="View Most Improved Player certificate, September 2026"><img src="certificates/most-improved-player-sep-2026.jpg" width="1200" height="848" loading="lazy" alt="" /></button>
+          <article class="award award-lg"><button class="award-prev" type="button" data-img="certificates/most-improved-player-sep-2026.jpg" aria-label="View Most Improved Player certificate, September 2026"><img src="certificates/most-improved-player-sep-2026.jpg" width="1200" height="848" loading="lazy" alt="" /></button>
             <div><p class="mono award-date">Sep 2026 · Latest</p><h3>Most Improved Player of the Month</h3><p>For remarkable growth, consistent improvement and dedication to personal and team development.</p><a class="mono award-pdf" href="certificates/most-improved-player-sep-2026.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div></article>
         </div>
         <div class="awards">
-          <article class="award reveal"><button class="award-prev" type="button" data-img="certificates/best-effort-may-2024.jpg" aria-label="View Best Effort certificate, May 2024"><img src="certificates/best-effort-may-2024.jpg" width="1242" height="880" loading="lazy" alt="" /></button>
+          <article class="award"><button class="award-prev" type="button" data-img="certificates/best-effort-may-2024.jpg" aria-label="View Best Effort certificate, May 2024"><img src="certificates/best-effort-may-2024.jpg" width="1242" height="880" loading="lazy" alt="" /></button>
             <div><p class="mono award-date">May 2024</p><h3>Best Effort of the Month</h3><p>For relentless effort and contributions to the company — the second time receiving it.</p></div></article>
-          <article class="award reveal"><button class="award-prev" type="button" data-img="certificates/best-effort-feb-2023.jpg" aria-label="View Best Effort certificate, February 2023"><img src="certificates/best-effort-feb-2023.jpg" width="1580" height="1110" loading="lazy" alt="" /></button>
+          <article class="award"><button class="award-prev" type="button" data-img="certificates/best-effort-feb-2023.jpg" aria-label="View Best Effort certificate, February 2023"><img src="certificates/best-effort-feb-2023.jpg" width="1580" height="1110" loading="lazy" alt="" /></button>
             <div><p class="mono award-date">Feb 2023</p><h3>Best Effort of the Month</h3><p>For relentless effort and contributions, earned during the trainee year.</p></div></article>
-          <article class="award reveal"><div class="award-prev none" aria-hidden="true"><span class="mono">Team award</span></div>
+          <article class="award"><div class="award-prev none" aria-hidden="true"><span class="mono">Team award</span></div>
             <div><p class="mono award-date">Feb 2023</p><h3>Most Valuable Team of the Month</h3><p>Awarded to the Zeon Team, which I was part of, as the company's top-performing team for the month.</p></div></article>
-          <article class="award reveal"><button class="award-prev" type="button" data-img="certificates/dts-training-completion-2023.jpg" aria-label="View DTS Training Program certificate"><img src="certificates/dts-training-completion-2023.jpg" width="1600" height="1132" loading="lazy" alt="" /></button>
+          <article class="award"><button class="award-prev" type="button" data-img="certificates/dts-training-completion-2023.jpg" aria-label="View DTS Training Program certificate"><img src="certificates/dts-training-completion-2023.jpg" width="1600" height="1132" loading="lazy" alt="" /></button>
             <div><p class="mono award-date">Aug 2022 — Jul 2023</p><h3>DTS Training Program</h3><p>Certificate of completion for the year-long DTS Training Program at Sun Asterisk.</p></div></article>
         </div>
       </div>
@@ -350,8 +374,8 @@
     <!-- Skills -->
     <section class="sec" id="skills" aria-labelledby="skills-h">
       <div class="wrap">
-        <header class="sec-head reveal"><p class="kicker mono">05 / Toolkit</p><h2 id="skills-h">What I work with, by discipline.</h2></header>
-        <dl class="skills reveal">
+        <header class="sec-head"><p class="kicker mono">05 / Toolkit</p><h2 id="skills-h">My toolkit</h2></header>
+        <dl class="skills">
           <div class="sk"><dt class="mono">Software testing</dt><dd><button class="tool" type="button">Functional</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Regression</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Exploratory</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">End-to-end</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Integration</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">UAT</button></dd></div>
           <div class="sk"><dt class="mono">Test automation</dt><dd><button class="tool" type="button">Playwright</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Cypress</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Page objects</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">CI test runs</button></dd></div>
           <div class="sk"><dt class="mono">API testing &amp; data</dt><dd><button class="tool" type="button">Postman</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Insomnia</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">SQL</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">DBeaver</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">MySQL</button></dd></div>
@@ -360,20 +384,20 @@
           <div class="sk"><dt class="mono">AI engineering</dt><dd><button class="tool" type="button">Claude</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">AI coding agents</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">AI QA skills</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">AI-assisted development</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Custom workflows</button></dd></div>
           <div class="sk"><dt class="mono">DevOps, tools &amp; delivery</dt><dd><button class="tool" type="button">Git</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">GitHub Actions</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Docker</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Jira</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Backlog</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">Agile Scrum</button> <span class="sep" aria-hidden="true">·</span> <button class="tool" type="button">TDD</button></dd></div>
         </dl>
-        <p class="eco-out reveal" aria-live="polite"><span class="mono">Tip</span> Hover, focus or tap any tool to see where I've used it.</p>
+        <p class="eco-out" aria-live="polite"><span class="mono">Tip</span> Hover, focus or tap any tool to see where I've used it.</p>
       </div>
     </section>
 
     <!-- Testimonials -->
     <section class="sec sec-quotes" aria-labelledby="quotes-h">
       <div class="wrap">
-        <header class="sec-head reveal"><p class="kicker mono">06 / Peer review</p><h2 id="quotes-h">What developers I've worked with say.</h2></header>
+        <header class="sec-head"><p class="kicker mono">06 / Peer review</p><h2 id="quotes-h">From my teammates</h2></header>
         <div class="quotes">
-          <figure class="q q-lead reveal"><blockquote>I would like to recommend Ryan Jasper, an exceptional Quality Assurance professional. Ryan has consistently demonstrated his passion for his work through meticulous reviews of our pull requests on GitHub. His attention to detail ensures that our work is of the highest quality.</blockquote>
+          <figure class="q q-lead"><blockquote>I would like to recommend Ryan Jasper, an exceptional Quality Assurance professional. Ryan has consistently demonstrated his passion for his work through meticulous reviews of our pull requests on GitHub. His attention to detail ensures that our work is of the highest quality.</blockquote>
             <figcaption><b>John Paul Banera</b><span class="mono">Full Stack Web Developer</span></figcaption></figure>
-          <figure class="q reveal"><blockquote>“Very diligent QA. Each bug he found, he created a ticket with complete details like steps to reproduce and pages affected. His docs are easy to understand even if you are not a developer.”</blockquote>
+          <figure class="q"><blockquote>“Very diligent QA. Each bug he found, he created a ticket with complete details like steps to reproduce and pages affected. His docs are easy to understand even if you are not a developer.”</blockquote>
             <figcaption><b>EJ Anton Potot</b><span class="mono">Full Stack Web Developer</span></figcaption></figure>
-          <figure class="q reveal"><blockquote>“Ryan is a great teammate and QA engineer. During my time working with him, he was quick to finish his tasks, all the while being meticulous about it.”</blockquote>
+          <figure class="q"><blockquote>“Ryan is a great teammate and QA engineer. During my time working with him, he was quick to finish his tasks, all the while being meticulous about it.”</blockquote>
             <figcaption><b>Redepmto Legaspi III</b><span class="mono">Full Stack Web Developer</span></figcaption></figure>
         </div>
       </div>
@@ -384,10 +408,10 @@
   <footer class="contact" id="contact" aria-labelledby="contact-h">
     <div class="obj o-nodes o-nodes-contact" aria-hidden="true"><svg viewBox="0 0 240 64" width="240" height="64"><path d="M8 32 H88 M104 32 H184" /><circle cx="8" cy="32" r="5" /><circle cx="96" cy="32" r="8" /><circle class="done" cx="200" cy="32" r="14" /><path class="tick" d="M193 32 l5 5 l10 -11" /></svg></div>
     <div class="wrap">
-      <p class="kicker mono reveal">07 / Contact</p>
-      <h2 id="contact-h" class="contact-h reveal">Let's build something that works.</h2>
-      <p class="contact-lede reveal"><span class="dot"></span> I'm open to QA, test automation, and AI-driven engineering opportunities.</p>
-      <ul class="contact-links reveal">
+      <p class="kicker mono">07 / Contact</p>
+      <h2 id="contact-h" class="contact-h">Let's build something that works.</h2>
+      <p class="contact-lede"><span class="dot"></span> I'm open to QA, test automation, and AI-driven engineering opportunities.</p>
+      <ul class="contact-links">
         <li><a href="mailto:macapobre.ryanjasper14@gmail.com"><span class="mono">Email</span><b>macapobre.ryanjasper14@gmail.com</b><span class="arr" aria-hidden="true">→</span></a></li>
         <li><a href="https://www.linkedin.com/in/ryanjaspermacs/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>in/ryanjaspermacs</b><span class="arr" aria-hidden="true">↗</span></a></li>
         <li><a href="https://github.com/jasper3211" target="_blank" rel="noopener"><span class="mono">GitHub</span><b>jasper3211</b><span class="arr" aria-hidden="true">↗</span></a></li>
@@ -402,5 +426,6 @@
     <img alt="" />
   </dialog>
   <div class="cursor mono" aria-hidden="true"><span></span></div>
+  <script src="portrait.js"></script>
 </body>
 </html>

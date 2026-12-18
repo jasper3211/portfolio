@@ -10,12 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="legacy.css" />
   <link rel="stylesheet" href="report.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ed502b'/%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="../"><span class="brand-mark">RJ</span> Macapobre</a>
+      <a class="brand" href="../">Ryan Jasper Macapobre</a>
       <nav><a class="nav-cta" href="../#work">← Back to portfolio</a></nav>
     </div>
   </header>
@@ -27,7 +28,7 @@
       A sample of the QA reports I produce: test cases run in a real browser, a screenshot for every
       case, a verdict from the actual run, and a write-up for each defect. Run against
       <a href="https://www.saucedemo.com" target="_blank" rel="noopener">SauceDemo</a>, a public
-      practice store, so no client data is involved.
+      practice store, so no client data is involved. This is a separate test run from the cross-browser CI result on my homepage. The three failures exercise SauceDemo accounts designed to surface broken behavior.
     </p>
 
     <section class="summary">
@@ -37,6 +38,10 @@
       <div class="stat"><strong>75%</strong><span>pass rate</span></div>
     </section>
 
+    <aside class="release-verdict" aria-labelledby="verdict-title">
+      <h2 id="verdict-title">Sample release recommendation</h2>
+      <p><strong>Block checkout if BUG-02 affects shoppers:</strong> The last-name field prevents order completion. Retest the full purchase after the fix. Triage the duplicate catalog imagery and slow login separately against business impact and an agreed performance target.</p>
+    </aside>
     <dl class="env">
       <dt>Application</dt><dd>https://www.saucedemo.com</dd>
       <dt>Run</dt><dd>Oct 13, 2026, 5:35 PM (Asia/Manila)</dd>
@@ -46,57 +51,57 @@
     </dl>
 
     <h2>Results</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" aria-label="Test results table" tabindex="0">
       <table>
-        <thead><tr><th>ID</th><th>Area</th><th>Test case</th><th>Verdict</th><th></th></tr></thead>
+        <thead><tr><th>ID</th><th>Area</th><th>Test case</th><th>Verdict</th><th scope="col">Evidence</th></tr></thead>
         <tbody>
         <tr>
           <td class="mono">TC-01</td><td>Login</td><td>Login page shows username, password and Login button</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-01">Details</a></td>
+          <td><a href="#tc-01" aria-label="Details for TC-01">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-02</td><td>Login</td><td>Submitting an empty form shows &quot;Username is required&quot;</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-02">Details</a></td>
+          <td><a href="#tc-02" aria-label="Details for TC-02">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-03</td><td>Login</td><td>A locked-out user cannot log in</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-03">Details</a></td>
+          <td><a href="#tc-03" aria-label="Details for TC-03">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-04</td><td>Login</td><td>Valid credentials open the Products page</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-04">Details</a></td>
+          <td><a href="#tc-04" aria-label="Details for TC-04">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-05</td><td>Cart</td><td>Adding a product updates the cart badge</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-05">Details</a></td>
+          <td><a href="#tc-05" aria-label="Details for TC-05">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-06</td><td>Cart</td><td>Removing the product clears the cart badge</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-06">Details</a></td>
+          <td><a href="#tc-06" aria-label="Details for TC-06">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-07</td><td>Catalog</td><td>Sorting &quot;Price (low to high)&quot; orders products by price</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-07">Details</a></td>
+          <td><a href="#tc-07" aria-label="Details for TC-07">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-08</td><td>Checkout</td><td>Checkout requires a first name</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-08">Details</a></td>
+          <td><a href="#tc-08" aria-label="Details for TC-08">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-09</td><td>Checkout</td><td>A complete checkout shows the order confirmation</td><td><span class="v v-pass">PASS</span></td>
-          <td><a href="#tc-09">Details</a></td>
+          <td><a href="#tc-09" aria-label="Details for TC-09">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-10</td><td>Catalog</td><td>Each product shows its own image (problem_user)</td><td><span class="v v-fail">FAIL</span></td>
-          <td><a href="#tc-10">Details</a></td>
+          <td><a href="#tc-10" aria-label="Details for TC-10">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-11</td><td>Checkout</td><td>Last name can be entered at checkout (problem_user)</td><td><span class="v v-fail">FAIL</span></td>
-          <td><a href="#tc-11">Details</a></td>
+          <td><a href="#tc-11" aria-label="Details for TC-11">Details</a></td>
         </tr>
         <tr>
           <td class="mono">TC-12</td><td>Performance</td><td>Login completes within 3 seconds (performance_glitch_user)</td><td><span class="v v-fail">FAIL</span></td>
-          <td><a href="#tc-12">Details</a></td>
+          <td><a href="#tc-12" aria-label="Details for TC-12">Details</a></td>
         </tr>
         </tbody>
       </table>
