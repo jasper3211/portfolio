@@ -32,6 +32,15 @@
 <body>
   <dialog id="welcome" aria-label="Portfolio introduction">
     <div class="signature">
+      <div class="hello"><svg class="greeting" viewBox="0 0 560 560" role="img" aria-label="Ryan waving">
+          <defs>
+            <clipPath id="hand"><path d="M0 170H157V243L191 259V296L144 324Q132 338 120 345L107 353H78L63 339H0Z"/></clipPath>
+            <clipPath id="suit"><path d="M0 0H560V560H0V337H69L121 342Q132 338 144 324L191 296V259L157 243V170H0Z"/></clipPath>
+          </defs>
+          <ellipse cx="94" cy="341" rx="26" ry="17" fill="#f2a375"/>
+          <image class="waving-hand" href="ryan-hi.png" width="560" height="560" clip-path="url(#hand)"/>
+          <image href="ryan-hi.png" width="560" height="560" clip-path="url(#suit)"/>
+        </svg><strong>HI!</strong></div>
       <span>Ryan Jasper</span>
       <i>Macapobre<b>.</b></i>
       <svg viewBox="0 0 480 60" aria-hidden="true"><path pathLength="1" d="M8 49Q192 3 466 18Q281 19 196 42"/></svg>
@@ -48,7 +57,7 @@
       function play() {
         if (intro.open || reduced.matches) return;
         intro.showModal();
-        timer = setTimeout(() => intro.close(), 2600);
+        timer = setTimeout(() => intro.close(), 3450);
       }
       intro.querySelector('button').onclick = () => intro.close();
       intro.onclose = () => clearTimeout(timer);
@@ -140,8 +149,18 @@
     <!-- Work -->
     <section class="sec" id="work" aria-labelledby="work-h">
       <div class="wrap">
-        <header class="sec-head"><p class="kicker mono">01 / Work</p><h2 id="work-h">Selected projects</h2>
+        <div class="mascot-row"><header class="sec-head"><p class="kicker mono">01 / Work</p><h2 id="work-h">Selected projects</h2>
           <p class="sec-note">Client work is described under NDA: no code, screens or client names. Public projects link to the real thing.</p></header>
+        <a class="mascot tester" href="qa-sample/" aria-label="View sample QA report">
+          <span>QA report ↗</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <image href="ryan-laptop.png" width="100" height="100"/>
+            <g class="lids" transform="translate(0 29.2)">
+              <path fill="#f59b6b" d="M36 2Q41 -6 46 0L46 2Q40 4 36 2M52 1Q56 -6 62 1L62 2Q56 4 52 2"/>
+              <path fill="none" stroke="#31181b" stroke-width=".75" d="M37 0q4 3 9 0M52 0q4 3 9 0"/>
+            </g>
+          </svg>
+        </a></div>
 
         <article class="proj proj-feature flagship" id="proj-hris">
           <div class="proj-vis vis-type" aria-hidden="true">
@@ -406,10 +425,19 @@
 
   <!-- Contact -->
   <footer class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="obj o-nodes o-nodes-contact" aria-hidden="true"><svg viewBox="0 0 240 64" width="240" height="64"><path d="M8 32 H88 M104 32 H184" /><circle cx="8" cy="32" r="5" /><circle cx="96" cy="32" r="8" /><circle class="done" cx="200" cy="32" r="14" /><path class="tick" d="M193 32 l5 5 l10 -11" /></svg></div>
     <div class="wrap">
       <p class="kicker mono">07 / Contact</p>
-      <h2 id="contact-h" class="contact-h">Let's build something that works.</h2>
+      <div class="mascot-row"><h2 id="contact-h" class="contact-h">Let's build something that works.</h2>
+        <a class="mascot letter" href="mailto:macapobre.ryanjasper14@gmail.com" aria-label="Email Ryan">
+          <span>Let’s connect!</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <image href="ryan-envelope.png" width="100" height="100"/>
+            <g class="lids" transform="translate(0 30)">
+              <path fill="#f59b6b" d="M36 2Q41 -6 46 0L46 2Q40 4 36 2M52 1Q56 -6 62 1L62 2Q56 4 52 2"/>
+              <path fill="none" stroke="#31181b" stroke-width=".75" d="M37 0q4 3 9 0M52 0q4 3 9 0"/>
+            </g>
+          </svg>
+        </a></div>
       <p class="contact-lede"><span class="dot"></span> I'm open to QA, test automation, and AI-driven engineering opportunities.</p>
       <ul class="contact-links">
         <li><a href="mailto:macapobre.ryanjasper14@gmail.com"><span class="mono">Email</span><b>macapobre.ryanjasper14@gmail.com</b><span class="arr" aria-hidden="true">→</span></a></li>

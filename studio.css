@@ -148,3 +148,66 @@ html:has(#welcome[open]) {overflow:hidden}
 
 #work .proj.arriving:focus-within .proj-body, #work .proj.arriving:focus-within .proj-vis,
 .studio.paused ~ #work .proj.arriving .proj-body, .studio.paused ~ #work .proj.arriving .proj-vis {animation:none}
+
+/* Personal greeting */
+#welcome[open]{animation-delay:2.8s}
+.signature{font-size:min(15vw,13dvh,112px)}
+.hello{position:relative;width:min(48vw,34dvh,270px);margin:0 auto 16px;animation:enter .5s var(--ease) backwards}
+.hello img{width:100%;height:auto;display:block}
+.hello strong{position:absolute;top:8%;left:77%;background:var(--red);color:var(--ink);font:800 clamp(18px,4dvh,36px)/1 var(--display);letter-spacing:-.04em;border-radius:50%;padding:.38em .53em;transform:rotate(9deg);transform-origin:bottom left;animation:helloPop .48s .37s backwards}
+.hello strong:after{content:"";position:absolute;bottom:-7%;left:20%;border:solid transparent;border-width:.38em .35em 0 0;border-top-color:var(--red)}
+.signature span{animation-delay:.32s}
+.signature i{animation-delay:.48s}
+.signature path{animation-delay:.86s}
+.signature small{animation-delay:1.1s}
+@keyframes helloPop{0%{scale:0}65%{scale:1.15}100%{scale:1}}
+@media(max-height:480px){.hello{margin-bottom:4px}.signature small{margin-top:2px}.signature{font-size:min(12vw,11dvh)}}
+.signature .greeting{width:100%;height:auto;margin:0;stroke:none}
+.signature .greeting path{animation:none;stroke-dasharray:none}
+.waving-hand{transform-origin:94px 340px}
+@media(prefers-reduced-motion:no-preference){
+  #welcome[open] .waving-hand{animation:waveHello 2.25s .32s ease-in-out both}
+}
+@keyframes waveHello{
+  0%,100%{transform:rotate(0)}
+  13%,43%{transform:rotate(-24deg)}
+  28%,58%,86%{transform:rotate(3deg)}
+  73%{transform:rotate(-17deg)}
+}
+
+/* Section illustrations also act as shortcuts. */
+.mascot-row{display:flex;align-items:center;justify-content:space-between;gap:28px}
+#work .mascot-row{margin-bottom:42px}
+#work .mascot-row .sec-head{margin:0;flex:1}
+.mascot{flex:none;position:relative;display:block;text-decoration:none;text-align:center;width:clamp(125px,13vw,180px)}
+.mascot svg{display:block;width:100%;height:auto;transform-origin:bottom}
+.mascot span{display:inline-block;position:relative;background:var(--lime);color:#211f1b;border-radius:18px;padding:7px 13px;margin-bottom:11px;font:600 13px var(--body);letter-spacing:0;white-space:nowrap}
+.mascot span:after{content:"";position:absolute;top:96%;left:44%;border:6px solid transparent;border-top-color:var(--lime)}
+.letter{width:clamp(180px,21vw,265px);margin-right:5%}
+.letter span{font-size:16px}
+.mascot:is(:hover,:focus-visible) span{background:var(--paper)}
+.mascot:is(:hover,:focus-visible) span:after{border-top-color:var(--paper)}
+.lids{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  body:not(:has(.studio.paused)) .lids{animation:blinkEyes 4.6s infinite}
+  body:not(:has(.studio.paused)) .letter .lids{animation-delay:-2s}
+  body:not(:has(.studio.paused)) .mascot:is(:hover,:focus-visible) svg{animation:greetNod .6s ease-out}
+  body:not(:has(.studio.paused)) .mascot:is(:hover,:focus-visible) span{animation:helloPop .38s ease-out}
+}
+@keyframes blinkEyes{0%,45%,49%,100%{opacity:0}46%,48%{opacity:1}}
+@keyframes greetNod{35%{transform:translateY(-6px) rotate(-4deg)}68%{transform:rotate(2deg)}}
+@media(max-width:760px){
+  .mascot-row{gap:12px}
+  #work .mascot-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+  #work .mascot-row .sec-head{display:contents}
+  #work .mascot-row h2{grid-column:1}
+  #work .mascot-row .sec-note{grid-column:1/-1}
+  .mascot{width:108px;grid-column:2;grid-row:1/3}
+  .mascot span{font-size:11px;padding:6px 9px}
+  .letter{margin:0}
+  .mascot-row .contact-h{font-size:clamp(28px,6vw,43px);overflow-wrap:anywhere;text-transform:none}
+}
+@media(max-width:400px){
+  #contact .mascot-row{flex-wrap:wrap;justify-content:center}
+  .mascot-row .contact-h{max-width:100%;font-size:34px;margin-bottom:6px}
+}
